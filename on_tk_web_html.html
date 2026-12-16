@@ -1,0 +1,3498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Ôn tập Trắc nghiệm Tin học 12 (Bài 8 – Bài 14) · Kết nối tri thức</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0043ce;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic containers */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Focus ring */
+      --focus: #0f62fe;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --field-rule-error: 2px solid var(--error);
+      --indicator: 2px solid var(--primary);
+      --accent-bar-primary: 3px solid var(--primary);
+      --accent-bar-positive: 3px solid var(--positive);
+      --accent-bar-error: 3px solid var(--error);
+      --accent-bar-warning: 3px solid var(--warning);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-lg);
+      padding: 0;
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .col-span-12 { grid-column: span 12; }
+    .col-span-8 { grid-column: span 8; }
+    .col-span-4 { grid-column: span 4; }
+    .col-span-7 { grid-column: span 7; }
+    .col-span-5 { grid-column: span 5; }
+
+    /* Header */
+    .site-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mono-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .site-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.18;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .site-title strong {
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      border-bottom: var(--indicator);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-size: 0.875rem;
+    }
+    .user-chip-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Typography helpers */
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .section-heading strong { font-weight: 600; }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .section-head-rule {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .helper-text {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    /* Carbon Layers */
+    .layer {
+      background-color: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer-compact {
+      background-color: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer,
+    .layer .layer-nested {
+      background-color: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+    .key-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--indicator);
+    }
+    .metric-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+    }
+
+    /* Tabs (Carbon bottom-ruled) */
+    .tab-bar {
+      display: flex;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Buttons (Carbon: square corners, left-aligned label, 44px+ touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-compact {
+      padding: var(--space-xs) var(--space-md);
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-tertiary {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: transparent;
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background-color: var(--outline-variant);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-danger-ghost {
+      background-color: transparent;
+      color: var(--error);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background-color: var(--error-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: none;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .layer .field-input,
+    .layer .field-select {
+      background-color: var(--background);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .field-input.has-error,
+    .field-select.has-error {
+      border-bottom: var(--field-rule-error);
+    }
+    .pwd-toggle {
+      position: absolute;
+      right: var(--space-xs);
+      background: transparent;
+      border: none;
+      min-width: 36px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .pwd-toggle:hover { color: var(--on-surface); }
+    .field-input.has-toggle { padding-right: var(--space-xl); }
+    .field-error-msg {
+      font-size: 0.8125rem;
+      color: var(--error);
+      min-height: 1.125rem;
+    }
+
+    /* Notifications / Banners */
+    .notice {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+    .notice-info { border-left: var(--accent-bar-primary); }
+    .notice-positive {
+      background-color: var(--positive-container);
+      border-left: var(--accent-bar-positive);
+    }
+    .notice-error {
+      background-color: var(--error-container);
+      border-left: var(--accent-bar-error);
+    }
+    .notice-warning {
+      background-color: var(--warning-container);
+      border-left: var(--accent-bar-warning);
+    }
+    .notice-icon-info { color: var(--primary); flex-shrink: 0; }
+    .notice-icon-positive { color: var(--positive); flex-shrink: 0; }
+    .notice-icon-error { color: var(--error); flex-shrink: 0; }
+    .notice-icon-warning { color: var(--warning); flex-shrink: 0; }
+
+    /* Tags (only rounded-full element in Carbon) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 500;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+    .tag-warning {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Adaptive Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper { container-type: inline-size; }
+
+    /* Lesson Card */
+    .lesson-card {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: var(--rule);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .lesson-card.is-completed {
+      border-top: var(--indicator);
+    }
+    .lesson-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lesson-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .lesson-title {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lesson-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+    .lesson-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz Workspace */
+    .quiz-code-block {
+      background-color: var(--background);
+      border-left: var(--accent-bar-primary);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--on-surface);
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule);
+      border-radius: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .option-btn.is-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .option-btn.is-selected .option-key {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .question-map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .map-node {
+      min-height: 44px;
+      border: var(--rule);
+      background-color: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .map-node:hover { background-color: var(--surface-container-high); }
+    .map-node.is-answered {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .map-node.is-current {
+      box-shadow: inset 0 -3px 0 var(--primary);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Review / Explanation Cards */
+    .review-item {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      border-top: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .review-item.is-correct { border-left: var(--accent-bar-positive); }
+    .review-item.is-wrong { border-left: var(--accent-bar-error); }
+    .review-choice {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .review-choice.choice-correct {
+      background-color: var(--positive-container);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .review-choice.choice-wrong {
+      background-color: var(--error-container);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .explanation-box {
+      background-color: var(--background);
+      border-left: var(--accent-bar-primary);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    /* Tables (Carbon zebra striping, mono headers, right-aligned numbers) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    .data-table th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+    .data-table tbody tr:nth-child(even) {
+      background-color: var(--surface-container-low);
+    }
+    .data-table .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Class Chart (Simple Carbon bar tracks) */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) 90px;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+    }
+    .bar-row + .bar-row { border-top: var(--rule); }
+    .bar-track {
+      height: 16px;
+      background-color: var(--surface-container-high);
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      background-color: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.series-2 { background-color: var(--data-2); }
+    .bar-fill.series-3 { background-color: var(--data-3); }
+
+    /* List separators */
+    .ruled-list > * + * {
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    /* Helpers */
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .flex-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stack-sm { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .stack-md { display: flex; flex-direction: column; gap: var(--space-md); }
+    .stack-lg { display: flex; flex-direction: column; gap: var(--space-lg); }
+    .is-hidden { display: none !important; }
+    .code-inline {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background-color: var(--surface-container-high);
+      padding: 0 var(--space-xs);
+    }
+
+    /* Container Queries for card adaptation */
+    @container (min-width: 400px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+    @container (max-width: 399px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm) var(--space-sm) var(--space-xl); }
+      .page-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+      .col-span-8, .col-span-4, .col-span-7, .col-span-5, .col-span-12 { grid-column: span 1; }
+      .form-grid { grid-template-columns: minmax(0, 1fr); }
+      .form-grid > * { grid-column: span 1 !important; }
+      .layer { padding: var(--space-md); }
+      .bar-row { grid-template-columns: 56px minmax(0, 1fr) 76px; gap: var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand-block">
+        <span class="mono-kicker">TIN HỌC 12 · ĐỊNH HƯỚNG TIN HỌC ỨNG DỤNG · KẾT NỐI TRI THỨC</span>
+        <h1 class="site-title">Hệ thống <strong>Ôn tập Trắc nghiệm</strong> Bài 8 – Bài 14</h1>
+      </div>
+      <div class="header-actions" id="header-actions">
+        <span class="helper-text" id="header-guest-note">Chưa đăng nhập</span>
+      </div>
+    </header>
+
+    <main id="app-main" class="stack-lg">
+      <!-- SCREEN 1: LOGIN -->
+      <section id="view-login" class="page-grid" aria-label="Đăng nhập hệ thống">
+        <div class="col-span-7 layer stack-md">
+          <div>
+            <span class="label-mono">Xác thực người dùng</span>
+            <h2 class="section-heading">Đăng nhập <strong>Hệ thống Ôn tập</strong></h2>
+          </div>
+
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn is-active" id="tab-login-student" onclick="switchLoginTab('student')" role="tab" aria-selected="true">
+              <i data-lucide="user-check" aria-hidden="true" width="16" height="16"></i>
+              Học sinh đăng nhập
+            </button>
+            <button type="button" class="tab-btn" id="tab-login-teacher" onclick="switchLoginTab('teacher')" role="tab" aria-selected="false">
+              <i data-lucide="shield-check" aria-hidden="true" width="16" height="16"></i>
+              Quản trị Giáo viên
+            </button>
+          </div>
+
+          <!-- Student Login Form -->
+          <form id="form-student-login" class="stack-md" onsubmit="handleStudentLogin(event)" novalidate>
+            <div id="student-login-alert" class="notice notice-error is-hidden" role="alert">
+              <i data-lucide="alert-circle" class="notice-icon-error" aria-hidden="true" width="18" height="18"></i>
+              <span id="student-login-alert-text"></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="stu-name">Họ và tên học sinh</label>
+              <input type="text" id="stu-name" class="field-input" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="name">
+              <span class="field-error-msg" id="err-stu-name"></span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field" style="grid-column: span 5;">
+                <label class="field-label" for="stu-class">Lớp</label>
+                <select id="stu-class" class="field-select">
+                  <option value="">-- Chọn lớp --</option>
+                  <option value="12C3">Lớp 12C3</option>
+                  <option value="12C4">Lớp 12C4</option>
+                  <option value="12C5">Lớp 12C5</option>
+                </select>
+                <span class="field-error-msg" id="err-stu-class"></span>
+              </div>
+
+              <div class="field" style="grid-column: span 7;">
+                <label class="field-label" for="stu-password">Mật khẩu đăng nhập</label>
+                <div class="input-wrap">
+                  <input type="password" id="stu-password" class="field-input has-toggle" placeholder="Nhập mật khẩu lớp">
+                  <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('stu-password', this)" aria-label="Hiện hoặc ẩn mật khẩu">
+                    <i data-lucide="eye" aria-hidden="true" width="18" height="18"></i>
+                  </button>
+                </div>
+                <span class="field-error-msg" id="err-stu-password"></span>
+              </div>
+            </div>
+
+            <p class="helper-text" id="stu-pwd-hint">Mật khẩu mặc định của lớp: <span class="code-inline">tin12</span> (có thể thay đổi trong mục Quản trị Giáo viên).</p>
+
+            <div class="flex-row">
+              <button type="submit" class="btn btn-primary">
+                <span>Vào làm bài ôn tập</span>
+                <i data-lucide="arrow-right" aria-hidden="true" width="18" height="18"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Teacher Login Form -->
+          <form id="form-teacher-login" class="stack-md is-hidden" onsubmit="handleTeacherLogin(event)" novalidate>
+            <div id="teacher-login-alert" class="notice notice-error is-hidden" role="alert">
+              <i data-lucide="alert-circle" class="notice-icon-error" aria-hidden="true" width="18" height="18"></i>
+              <span id="teacher-login-alert-text"></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="teacher-password">Mật khẩu Quản trị Giáo viên</label>
+              <div class="input-wrap">
+                <input type="password" id="teacher-password" class="field-input has-toggle" placeholder="Nhập mật khẩu giáo viên">
+                <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('teacher-password', this)" aria-label="Hiện hoặc ẩn mật khẩu">
+                  <i data-lucide="eye" aria-hidden="true" width="18" height="18"></i>
+                </button>
+              </div>
+              <span class="field-error-msg" id="err-teacher-password"></span>
+            </div>
+
+            <p class="helper-text">Mật khẩu quản trị mặc định: <span class="code-inline">giaovien12</span>. Giáo viên có thể theo dõi điểm số các lớp 12C3, 12C4, 12C5 và kết xuất tệp Excel (.csv).</p>
+
+            <div class="flex-row">
+              <button type="submit" class="btn btn-primary">
+                <span>Mở Bảng Quản trị Giáo viên</span>
+                <i data-lucide="arrow-right" aria-hidden="true" width="18" height="18"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="col-span-5 layer stack-md" aria-label="Cấu trúc ngân hàng câu hỏi">
+          <div>
+            <span class="label-mono">Cấu trúc đề ôn tập</span>
+            <h3 class="sub-heading">Ngân hàng 70 câu hỏi chuẩn SGK</h3>
+            <p class="helper-text">Mỗi bài gồm 10 câu phân hóa theo 3 mức độ nhận thức: 5 Nhận biết · 3 Thông hiểu · 2 Vận dụng.</p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="layer-nested">
+              <span class="label-mono">Tổng số câu</span>
+              <div class="key-value">70</div>
+            </div>
+            <div class="layer-nested">
+              <span class="label-mono">Số chuyên đề</span>
+              <div class="key-value">07</div>
+            </div>
+          </div>
+
+          <div class="ruled-list" id="login-lesson-overview"></div>
+        </aside>
+      </section>
+
+      <!-- SCREEN 2: STUDENT LESSON HUB -->
+      <section id="view-hub" class="stack-lg is-hidden" aria-label="Danh sách bài học">
+        <div class="page-grid">
+          <div class="col-span-8 layer stack-sm">
+            <span class="label-mono">Không gian học sinh</span>
+            <h2 class="section-heading">Chọn chuyên đề ôn tập <strong>(Bài 8 – Bài 14)</strong></h2>
+            <p class="helper-text">Hoàn thành từng bài gồm 10 câu hỏi (thang điểm 10). Hệ thống tự động chấm điểm, hiển thị lời giải chi tiết theo SGK và lưu kết quả vào bảng điểm lớp.</p>
+          </div>
+          <div class="col-span-4 kpi-grid">
+            <div class="key-tile">
+              <span class="label-mono">Đã hoàn thành</span>
+              <div class="key-value" id="hub-completed-count">0/7</div>
+              <span class="helper-text">chuyên đề</span>
+            </div>
+            <div class="metric-tile">
+              <span class="label-mono">Điểm TB cá nhân</span>
+              <div class="key-value" id="hub-avg-score">--</div>
+              <span class="helper-text">thang điểm 10</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="hub-resume-banner" class="notice notice-info is-hidden">
+          <i data-lucide="clock" class="notice-icon-info" aria-hidden="true" width="18" height="18"></i>
+          <div class="flex-between" style="flex: 1;">
+            <span id="hub-resume-text">Bạn đang có bài làm dở.</span>
+            <div class="flex-row">
+              <button type="button" class="btn btn-primary btn-compact" onclick="resumeQuiz()">Tiếp tục làm bài</button>
+              <button type="button" class="btn btn-ghost btn-compact" onclick="discardInProgressQuiz()">Hủy bài dở</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid" id="lesson-cards-grid"></div>
+
+        <div class="layer stack-md">
+          <div class="section-head-rule">
+            <h3 class="sub-heading" style="margin: 0;">Lịch sử làm bài của bạn</h3>
+            <span class="label-mono" id="hub-history-count">0 lượt làm</span>
+          </div>
+          <div id="hub-history-container"></div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: ACTIVE QUIZ -->
+      <section id="view-quiz" class="page-grid is-hidden" aria-label="Làm bài trắc nghiệm">
+        <div class="col-span-8 layer stack-md">
+          <div class="section-head-rule">
+            <div>
+              <span class="label-mono" id="quiz-lesson-code">BÀI 08</span>
+              <h2 class="sub-heading" id="quiz-lesson-title" style="margin: 0;">Định dạng văn bản</h2>
+            </div>
+            <div class="flex-row">
+              <span class="tag" id="quiz-level-tag">Nhận biết</span>
+              <span class="label-mono" id="quiz-timer">00:00</span>
+            </div>
+          </div>
+
+          <div class="flex-between">
+            <span class="label-mono" id="quiz-q-counter">Câu 1 / 10</span>
+            <span class="helper-text" id="quiz-answered-hint">Đã chọn 0 / 10 câu</span>
+          </div>
+
+          <div id="quiz-question-text" style="font-size: 1.0625rem; font-weight: 500; line-height: 1.55;"></div>
+          <pre id="quiz-code-block" class="quiz-code-block is-hidden"></pre>
+
+          <div id="quiz-options-list" class="options-list" role="radiogroup" aria-label="Các phương án trả lời"></div>
+
+          <div id="quiz-submit-warning" class="notice notice-warning is-hidden">
+            <i data-lucide="alert-triangle" class="notice-icon-warning" aria-hidden="true" width="18" height="18"></i>
+            <span id="quiz-submit-warning-text"></span>
+          </div>
+
+          <div class="flex-between" style="border-top: var(--rule); padding-top: var(--space-md);">
+            <div class="flex-row">
+              <button type="button" class="btn btn-tertiary btn-compact" id="btn-prev-q" onclick="navigateQuestion(-1)">
+                <i data-lucide="arrow-left" aria-hidden="true" width="16" height="16"></i>
+                <span>Câu trước</span>
+              </button>
+              <button type="button" class="btn btn-tertiary btn-compact" id="btn-next-q" onclick="navigateQuestion(1)">
+                <span>Câu tiếp theo</span>
+                <i data-lucide="arrow-right" aria-hidden="true" width="16" height="16"></i>
+              </button>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-submit-quiz" onclick="handleSubmitQuizClick(this)">
+              <span>Nộp bài &amp; Chấm điểm</span>
+              <i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>
+            </button>
+          </div>
+        </div>
+
+        <aside class="col-span-4 layer stack-md" aria-label="Bảng điều hướng câu hỏi">
+          <div>
+            <span class="label-mono">Bảng theo dõi câu hỏi</span>
+            <h3 class="sub-heading">Tiến độ làm bài</h3>
+            <div class="progress-track">
+              <div class="progress-fill" id="quiz-progress-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="question-map-grid" id="quiz-map-grid"></div>
+
+          <div class="layer-nested stack-sm">
+            <span class="label-mono">Phân bổ mức độ (10 câu)</span>
+            <div class="helper-text">Câu 1 – 5: Nhận biết (50%)</div>
+            <div class="helper-text">Câu 6 – 8: Thông hiểu (30%)</div>
+            <div class="helper-text">Câu 9 – 10: Vận dụng (20%)</div>
+          </div>
+
+          <button type="button" class="btn btn-danger-ghost btn-compact" id="btn-exit-quiz" onclick="handleExitQuizClick(this)">
+            <i data-lucide="log-out" aria-hidden="true" width="16" height="16"></i>
+            <span>Thoát về danh sách bài</span>
+          </button>
+        </aside>
+      </section>
+
+      <!-- SCREEN 4: RESULT & DETAILED EXPLANATION -->
+      <section id="view-result" class="stack-lg is-hidden" aria-label="Kết quả và giải thích đáp án">
+        <div class="page-grid">
+          <div class="col-span-5 key-tile stack-sm">
+            <span class="label-mono" id="res-lesson-label">KẾT QUẢ BÀI 08</span>
+            <div class="flex-between">
+              <div class="key-value" id="res-score-big" style="font-size: 2.75rem;">0.0 / 10</div>
+              <span class="tag" id="res-grade-tag">Đạt</span>
+            </div>
+            <p class="helper-text" id="res-student-meta"></p>
+          </div>
+
+          <div class="col-span-7 kpi-grid">
+            <div class="metric-tile">
+              <span class="label-mono">Nhận biết (Câu 1–5)</span>
+              <div class="key-value" id="res-nb-val">0/5</div>
+              <span class="helper-text">mức độ cơ bản</span>
+            </div>
+            <div class="metric-tile">
+              <span class="label-mono">Thông hiểu (Câu 6–8)</span>
+              <div class="key-value" id="res-th-val">0/3</div>
+              <span class="helper-text">hiểu bản chất</span>
+            </div>
+            <div class="metric-tile">
+              <span class="label-mono">Vận dụng (Câu 9–10)</span>
+              <div class="key-value" id="res-vd-val">0/2</div>
+              <span class="helper-text">viết &amp; đọc mã</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-between layer-compact">
+          <div class="tab-bar" style="margin-bottom: 0; border-bottom: none;">
+            <button type="button" class="tab-btn is-active" id="res-filter-all" onclick="setReviewFilter('all')">Tất cả (10)</button>
+            <button type="button" class="tab-btn" id="res-filter-wrong" onclick="setReviewFilter('wrong')">Chỉ câu sai</button>
+            <button type="button" class="tab-btn" id="res-filter-correct" onclick="setReviewFilter('correct')">Chỉ câu đúng</button>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-retry-lesson" onclick="retryCurrentResultLesson()">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+              <span>Làm lại bài này</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-compact" onclick="goToHub()">
+              <span>Về danh sách bài</span>
+              <i data-lucide="grid" aria-hidden="true" width="16" height="16"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="res-review-list" class="stack-md"></div>
+      </section>
+
+      <!-- SCREEN 5: TEACHER ADMIN DASHBOARD -->
+      <section id="view-admin" class="stack-lg is-hidden" aria-label="Bảng quản trị giáo viên">
+        <div class="flex-between">
+          <div>
+            <span class="label-mono">Bảng điều khiển giáo viên</span>
+            <h2 class="section-heading" style="margin-bottom: 0;">Quản lý Kết quả &amp; <strong>Xuất File Excel</strong></h2>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn btn-secondary btn-compact" onclick="exportSummaryExcel()">
+              <i data-lucide="table" aria-hidden="true" width="16" height="16"></i>
+              <span>Xuất bảng tổng hợp HS (.csv)</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-compact" onclick="exportDetailedExcel()">
+              <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+              <span>Xuất file Excel chi tiết (.csv)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-notice" class="notice notice-positive is-hidden" role="status">
+          <i data-lucide="check-circle" class="notice-icon-positive" aria-hidden="true" width="18" height="18"></i>
+          <span id="admin-notice-text"></span>
+        </div>
+
+        <!-- Summary KPIs -->
+        <div class="kpi-grid">
+          <div class="key-tile">
+            <span class="label-mono">Tổng lượt làm bài</span>
+            <div class="key-value" id="adm-kpi-attempts">0</div>
+            <span class="helper-text">đã ghi nhận</span>
+          </div>
+          <div class="metric-tile">
+            <span class="label-mono">Số học sinh tham gia</span>
+            <div class="key-value" id="adm-kpi-students">0</div>
+            <span class="helper-text">từ 12C3, 12C4, 12C5</span>
+          </div>
+          <div class="metric-tile">
+            <span class="label-mono">Điểm trung bình</span>
+            <div class="key-value" id="adm-kpi-avg">--</div>
+            <span class="helper-text">thang điểm 10</span>
+          </div>
+          <div class="metric-tile">
+            <span class="label-mono">Tỉ lệ đạt (&ge; 5.0đ)</span>
+            <div class="key-value" id="adm-kpi-pass">--</div>
+            <span class="helper-text">trên tổng lượt thi</span>
+          </div>
+        </div>
+
+        <!-- Class Breakdown + Password Settings -->
+        <div class="page-grid">
+          <div class="col-span-7 layer stack-md">
+            <div class="section-head-rule">
+              <h3 class="sub-heading" style="margin: 0;">Thống kê điểm trung bình theo Lớp</h3>
+              <span class="label-mono">12C3 · 12C4 · 12C5</span>
+            </div>
+            <div id="adm-class-chart"></div>
+          </div>
+
+          <div class="col-span-5 layer stack-md">
+            <div class="section-head-rule">
+              <h3 class="sub-heading" style="margin: 0;">Cấu hình mật khẩu lớp</h3>
+              <span class="label-mono">Bảo mật</span>
+            </div>
+            <div class="form-grid">
+              <div class="field" style="grid-column: span 7;">
+                <label class="field-label" for="adm-stu-pwd-input">Mật khẩu đăng nhập học sinh</label>
+                <input type="text" id="adm-stu-pwd-input" class="field-input" value="tin12">
+              </div>
+              <div style="grid-column: span 5;">
+                <button type="button" class="btn btn-secondary btn-compact" style="width: 100%;" onclick="saveStudentPasswordSetting()">Lưu mật khẩu</button>
+              </div>
+            </div>
+            <p class="helper-text">Tệp xuất định dạng CSV chuẩn UTF-8 BOM, mở trực tiếp bằng Microsoft Excel không bị lỗi phông chữ tiếng Việt.</p>
+          </div>
+        </div>
+
+        <!-- Filter & Student Records Table -->
+        <div class="layer stack-md">
+          <div class="form-grid">
+            <div class="field" style="grid-column: span 4;">
+              <label class="field-label" for="adm-filter-name">Tìm kiếm họ tên học sinh</label>
+              <input type="text" id="adm-filter-name" class="field-input" placeholder="Nhập tên học sinh..." oninput="renderAdminDashboard()">
+            </div>
+            <div class="field" style="grid-column: span 3;">
+              <label class="field-label" for="adm-filter-class">Lọc theo Lớp</label>
+              <select id="adm-filter-class" class="field-select" onchange="renderAdminDashboard()">
+                <option value="all">Tất cả các lớp</option>
+                <option value="12C3">Lớp 12C3</option>
+                <option value="12C4">Lớp 12C4</option>
+                <option value="12C5">Lớp 12C5</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: span 3;">
+              <label class="field-label" for="adm-filter-lesson">Lọc theo Bài học</label>
+              <select id="adm-filter-lesson" class="field-select" onchange="renderAdminDashboard()">
+                <option value="all">Tất cả bài (Bài 8 – 14)</option>
+                <option value="8">Bài 8: Định dạng văn bản</option>
+                <option value="9">Bài 9: Danh sách &amp; Bảng</option>
+                <option value="10">Bài 10: Tạo liên kết</option>
+                <option value="11">Bài 11: Đa phương tiện &amp; iframe</option>
+                <option value="12">Bài 12: Biểu mẫu form</option>
+                <option value="13">Bài 13: Khái niệm &amp; vai trò CSS</option>
+                <option value="14">Bài 14: Định dạng văn bản bằng CSS</option>
+              </select>
+            </div>
+            <div style="grid-column: span 2;">
+              <button type="button" class="btn btn-danger-ghost btn-compact" id="btn-clear-all-records" onclick="handleClearAllRecords(this)" style="width: 100%; justify-content: center;">
+                Xóa tất cả
+              </button>
+            </div>
+          </div>
+
+          <div id="adm-table-container"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA: 7 LESSONS × 10 QUESTIONS = 70 DIFFERENTIATED QUESTIONS
+    //    (5 Nhận biết [NB], 3 Thông hiểu [TH], 2 Vận dụng [VD] per lesson)
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: 8,
+        code: `BÀI 08`,
+        title: `Định dạng văn bản`,
+        summary: `Tiêu đề h1–h6, đoạn văn p, ngắt dòng br, nhấn mạnh strong/em/mark, chỉ số sub/sup và thuộc tính style cơ bản.`,
+        questions: [
+          {
+            level: `NB`,
+            prompt: `Trong HTML, cặp thẻ nào được sử dụng để tạo tiêu đề mục có cấp độ lớn nhất và quan trọng nhất trên trang web?`,
+            code: ``,
+            options: [
+              `<h6>...</h6>`,
+              `<h1>...</h1>`,
+              `<title>...</title>`,
+              `<head>...</head>`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ <h1> định nghĩa tiêu đề cấp 1 có kích thước lớn nhất và mức độ quan trọng cao nhất trong hệ thống 6 cấp tiêu đề từ <h1> đến <h6>.`
+          },
+          {
+            level: `NB`,
+            prompt: `Để khai báo một đoạn văn bản thông thường (tự động xuống dòng và tạo khoảng cách trên dưới), ta dùng thẻ HTML nào?`,
+            code: ``,
+            options: [
+              `<p>`,
+              `<br>`,
+              `<hr>`,
+              `<span>`
+            ],
+            correctIndex: 0,
+            explanation: `Thẻ <p> (Paragraph) dùng để định nghĩa một đoạn văn bản; trình duyệt tự động thêm khoảng trống trước và sau mỗi đoạn <p>.`
+          },
+          {
+            level: `NB`,
+            prompt: `Thẻ đơn nào sau đây có chức năng ngắt dòng bên trong đoạn văn bản mà không tạo ra một đoạn văn mới?`,
+            code: ``,
+            options: [
+              `<p>`,
+              `<hr>`,
+              `<br>`,
+              `<pre>`
+            ],
+            correctIndex: 2,
+            explanation: `Thẻ <br> (Line Break) là thẻ đơn không có thẻ đóng, giúp xuống dòng ngay tại vị trí đặt thẻ mà không tạo khoảng cách đoạn mới.`
+          },
+          {
+            level: `NB`,
+            prompt: `Để hiển thị công thức hóa học của nước là H₂O với số 2 nằm ở chỉ số dưới, cần dùng cặp thẻ nào cho số 2?`,
+            code: ``,
+            options: [
+              `<sup>2</sup>`,
+              `<sub>2</sub>`,
+              `<small>2</small>`,
+              `<ins>2</ins>`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ <sub> (Subscript) hiển thị văn bản dạng chỉ số dưới (như H₂O), còn <sup> (Superscript) hiển thị dạng chỉ số trên (như m²).`
+          },
+          {
+            level: `NB`,
+            prompt: `Cặp thẻ HTML nào dùng để đánh dấu làm nổi bật một cụm từ (mặc định tô nền màu vàng) trong đoạn văn bản?`,
+            code: ``,
+            options: [
+              `<mark>...</mark>`,
+              `<u>...</u>`,
+              `<del>...</del>`,
+              `<em>...</em>`
+            ],
+            correctIndex: 0,
+            explanation: `Thẻ <mark> được dùng để đánh dấu (highlight) phần văn bản cần chú ý, trình duyệt mặc định hiển thị nền màu vàng.`
+          },
+          {
+            level: `TH`,
+            prompt: `Điểm khác biệt quan trọng nhất giữa thẻ <strong> và thẻ <b> trong HTML là gì?`,
+            code: ``,
+            options: [
+              `Thẻ <strong> in chữ lớn hơn thẻ <b> gấp đôi.`,
+              `Thẻ <strong> mang ngữ nghĩa nhấn mạnh nội dung quan trọng (hỗ trợ trình đọc màn hình), còn <b> chỉ in đậm về hình thức.`,
+              `Thẻ <b> là thẻ đơn còn <strong> là thẻ đôi.`,
+              `Thẻ <strong> tự động xuống dòng còn <b> thì không.`
+            ],
+            correctIndex: 1,
+            explanation: `Cả hai đều hiển thị chữ in đậm mặc định, nhưng <strong> mang ý nghĩa ngữ nghĩa (nội dung đặc biệt quan trọng), rất hữu ích cho công cụ tìm kiếm và phần mềm hỗ trợ người khiếm thị.`
+          },
+          {
+            level: `TH`,
+            prompt: `Khi trình duyệt mở đoạn mã HTML dưới đây, dòng chữ "Tin học 12" sẽ hiển thị như thế nào?`,
+            code: `<p style="color: blue; text-align: center;">Tin học 12</p>`,
+            options: [
+              `Nền màu xanh dương, chữ căn lề trái.`,
+              `Chữ màu xanh dương và được căn lề giữa trang.`,
+              `Chữ màu đen, gạch chân và căn lề phải.`,
+              `Nền màu xanh dương và chữ màu trắng.`
+            ],
+            correctIndex: 1,
+            explanation: `Thuộc tính color: blue đặt màu chữ là xanh dương; text-align: center căn giữa văn bản theo chiều ngang.`
+          },
+          {
+            level: `TH`,
+            prompt: `Cho đoạn mã HTML sau. Kết quả hiển thị trên trình duyệt là gì?`,
+            code: `<p>Phương trình: x<sup>2</sup> + y<sub>1</sub> = 0</p>`,
+            options: [
+              `Phương trình: x₂ + y¹ = 0`,
+              `Phương trình: x² + y₁ = 0`,
+              `Phương trình: x2 + y1 = 0 (cùng cỡ chữ bình thường)`,
+              `Phương trình: x2 + y1 = 0 (cả hai đều bị gạch chân)`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ <sup> đưa số 2 lên thành chỉ số trên (x²), còn thẻ <sub> hạ số 1 xuống thành chỉ số dưới (y₁).`
+          },
+          {
+            level: `VD`,
+            prompt: `Một học sinh muốn trình bày một câu tục ngữ vừa in đậm, vừa in nghiêng và có đường kẻ ngang phân tách bên dưới. Đoạn mã HTML nào sau đây viết đúng chuẩn?`,
+            code: ``,
+            options: [
+              `<p><strong><em>Có công mài sắt, có ngày nên kim.</em></strong></p><hr>`,
+              `<p><strong><em>Có công mài sắt, có ngày nên kim.</strong></em></p><br>`,
+              `<p style="bold italic">Có công mài sắt, có ngày nên kim.</p><line>`,
+              `<bold><italic>Có công mài sắt, có ngày nên kim.</italic></bold><hr>`
+            ],
+            correctIndex: 0,
+            explanation: `Các thẻ lồng nhau phải đóng đúng thứ tự ngược lại (<strong><em>...</em></strong>) và dùng thẻ đơn <hr> để tạo đường kẻ ngang phân tách.`
+          },
+          {
+            level: `VD`,
+            prompt: `Cần định dạng tiêu đề <h2> có phông chữ Arial, cỡ chữ 24px và màu chữ đỏ bằng thuộc tính style nội tuyến. Cú pháp nào chính xác?`,
+            code: ``,
+            options: [
+              `<h2 style="font-family: Arial; font-size: 24px; color: red;">Thông báo</h2>`,
+              `<h2 style="font: Arial, 24px, background-color: red;">Thông báo</h2>`,
+              `<h2 css="font-family: Arial; size: 24px; text-color: red;">Thông báo</h2>`,
+              `<h2 style="font-name: Arial; font-size: 24px; color: red;">Thông báo</h2>`
+            ],
+            correctIndex: 0,
+            explanation: `Trong CSS nội tuyến qua thuộc tính style, các cặp thuộc tính: giá trị ngăn cách nhau bằng dấu chấm phẩy (;): font-family chọn phông, font-size đặt cỡ chữ, color đặt màu chữ.`
+          }
+        ]
+      },
+      {
+        id: 9,
+        code: `BÀI 09`,
+        title: `Danh sách & Bảng`,
+        summary: `Danh sách có thứ tự ol, không thứ tự ul, danh sách mô tả dl và tạo bảng table với tr, th, td, colspan, rowspan.`,
+        questions: [
+          {
+            level: `NB`,
+            prompt: `Để tạo một danh sách có đánh số thứ tự tự động (1, 2, 3...), ta dùng cặp thẻ bao ngoài nào?`,
+            code: ``,
+            options: [
+              `<ul>...</ul>`,
+              `<ol>...</ol>`,
+              `<dl>...</dl>`,
+              `<list>...</list>`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ <ol> (Ordered List) tạo danh sách có thứ tự; thẻ <ul> (Unordered List) tạo danh sách không thứ tự với dấu đầu dòng.`
+          },
+          {
+            level: `NB`,
+            prompt: `Thẻ nào dùng để định nghĩa từng mục (phần tử con) bên trong cả danh sách <ol> và <ul>?`,
+            code: ``,
+            options: [
+              `<dt>`,
+              `<td>`,
+              `<li>`,
+              `<tr>`
+            ],
+            correctIndex: 2,
+            explanation: `Mỗi mục con trong danh sách có thứ tự (<ol>) hoặc không thứ tự (<ul>) đều được đặt trong cặp thẻ <li>...</li> (List Item).`
+          },
+          {
+            level: `NB`,
+            prompt: `Trong cấu trúc bảng HTML (<table>), cặp thẻ <tr>...</tr> có chức năng gì?`,
+            code: ``,
+            options: [
+              `Tạo một cột dọc của bảng.`,
+              `Định nghĩa một hàng ngang trong bảng.`,
+              `Tạo ô tiêu đề in đậm cho bảng.`,
+              `Kẻ đường viền bao quanh bảng.`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ <tr> (Table Row) dùng để định nghĩa một hàng trong bảng; bên trong <tr> chứa các ô <th> hoặc <td>.`
+          },
+          {
+            level: `NB`,
+            prompt: `Để tạo ô tiêu đề cho cột hoặc hàng trong bảng (mặc định chữ in đậm và căn giữa), ta sử dụng thẻ nào?`,
+            code: ``,
+            options: [
+              `<td>`,
+              `<th>`,
+              `<tr>`,
+              `<caption>`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ <th> (Table Header) định nghĩa ô tiêu đề của bảng với kiểu hiển thị mặc định là chữ đậm và căn giữa.`
+          },
+          {
+            level: `NB`,
+            prompt: `Thuộc tính nào của thẻ <td> hoặc <th> dùng để gộp nhiều ô liên tiếp trên cùng một hàng ngang lại với nhau?`,
+            code: ``,
+            options: [
+              `rowspan`,
+              `colspan`,
+              `mergecol`,
+              `cellspacing`
+            ],
+            correctIndex: 1,
+            explanation: `Thuộc tính colspan="n" cho phép một ô trải dài qua n cột trên cùng một hàng ngang. Ngược lại, rowspan="n" gộp n ô theo chiều dọc.`
+          },
+          {
+            level: `TH`,
+            prompt: `Muốn tạo danh sách có thứ tự bằng chữ cái in hoa bắt đầu từ chữ cái C (tức C, D, E...), cách khai báo thẻ <ol> nào đúng?`,
+            code: ``,
+            options: [
+              `<ol type="A" start="3">`,
+              `<ol type="A" start="C">`,
+              `<ol type="1" start="C">`,
+              `<ul type="A" start="3">`
+            ],
+            correctIndex: 0,
+            explanation: `Thuộc tính type="A" chọn kiểu đánh số chữ cái in hoa, còn start luôn nhận giá trị là số nguyên chỉ thứ tự bắt đầu (3 tương ứng với chữ C).`
+          },
+          {
+            level: `TH`,
+            prompt: `Nhận xét nào sau đây phân biệt đúng nhất chức năng của thẻ <th> và <td> trong bảng HTML?`,
+            code: ``,
+            options: [
+              `<th> tạo một hàng mới, còn <td> tạo một ô dữ liệu.`,
+              `<th> chỉ dùng ở hàng đầu tiên, không thể dùng ở các hàng sau.`,
+              `<th> định nghĩa ô tiêu đề (mặc định in đậm, căn giữa), còn <td> định nghĩa ô dữ liệu thông thường (chữ thường, căn trái).`,
+              `<td> có thể gộp ô bằng colspan, còn <th> thì không.`
+            ],
+            correctIndex: 2,
+            explanation: `Cả <th> và <td> đều là ô nằm trong hàng <tr> và đều dùng được colspan/rowspan, khác nhau ở vai trò ngữ nghĩa (tiêu đề so với dữ liệu) và định dạng mặc định.`
+          },
+          {
+            level: `TH`,
+            prompt: `Để danh sách các câu lạc bộ <ul> hiển thị dấu đầu dòng là hình vuông đặc thay cho hình tròn mặc định, ta khai báo thế nào?`,
+            code: ``,
+            options: [
+              `<ul style="list-style-type: square;">`,
+              `<ul style="bullet: square;">`,
+              `<ol style="list-style-type: circle;">`,
+              `<ul type="box">`
+            ],
+            correctIndex: 0,
+            explanation: `Thuộc tính CSS list-style-type với giá trị square (hình vuông), circle (hình tròn rỗng), disc (hình tròn đặc) hoặc none (ẩn dấu) dùng để tùy chỉnh dấu đầu dòng danh sách.`
+          },
+          {
+            level: `VD`,
+            prompt: `Quan sát đoạn mã tạo bảng sau và cho biết bảng hiển thị cấu trúc như thế nào?`,
+            code: `<table border="1">\n  <tr><th colspan="2">Kết quả học tập</th></tr>\n  <tr><td>Tin học</td><td>9.5</td></tr>\n</table>`,
+            options: [
+              `Gồm 2 hàng: hàng 1 có 1 ô tiêu đề trải rộng qua 2 cột; hàng 2 có 2 ô dữ liệu "Tin học" và "9.5".`,
+              `Gồm 1 hàng duy nhất có 3 ô xếp ngang.`,
+              `Ô "Kết quả học tập" gộp dọc 2 hàng ở cột đầu tiên.`,
+              `Bảng bị lỗi không hiển thị vì hàng 1 chỉ có 1 thẻ <th>.`
+            ],
+            correctIndex: 0,
+            explanation: `colspan="2" giúp ô tiêu đề ở hàng 1 chiếm đủ bề rộng của 2 cột, khớp hoàn toàn với 2 ô <td> ở hàng thứ 2.`
+          },
+          {
+            level: `VD`,
+            prompt: `Khi thiết kế thời khóa biểu, cần ô "Buổi Sáng" ở cột đầu tiên kéo dài dọc xuống 3 hàng (Tiết 1, Tiết 2, Tiết 3). Cần viết thẻ ô đó như thế nào?`,
+            code: ``,
+            options: [
+              `<td colspan="3">Buổi Sáng</td>`,
+              `<td rowspan="3">Buổi Sáng</td>`,
+              `<tr rowspan="3">Buổi Sáng</tr>`,
+              `<td span="3-rows">Buổi Sáng</td>`
+            ],
+            correctIndex: 1,
+            explanation: `Để gộp 3 ô theo chiều dọc (trải qua 3 hàng liên tiếp trên cùng một cột), ta dùng thuộc tính rowspan="3" cho ô <td> ở hàng bắt đầu.`
+          }
+        ]
+      },
+      {
+        id: 10,
+        code: `BÀI 10`,
+        title: `Tạo liên kết`,
+        summary: `Thẻ siêu liên kết a, thuộc tính href, target, đường dẫn tuyệt đối & tương đối, liên kết nội bộ #id và liên kết ảnh.`,
+        questions: [
+          {
+            level: `NB`,
+            prompt: `Cặp thẻ HTML nào được sử dụng để tạo một siêu liên kết (hyperlink) trên trang web?`,
+            code: ``,
+            options: [
+              `<link>...</link>`,
+              `<a>...</a>`,
+              `<href>...</href>`,
+              `<url>...</url>`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ <a> (Anchor) kết hợp với thuộc tính href dùng để tạo siêu liên kết tới trang web khác, tài nguyên hoặc vị trí trong trang.`
+          },
+          {
+            level: `NB`,
+            prompt: `Thuộc tính nào trong thẻ <a> dùng để chỉ định địa chỉ đích của liên kết?`,
+            code: ``,
+            options: [
+              `src`,
+              `href`,
+              `link`,
+              `target`
+            ],
+            correctIndex: 1,
+            explanation: `Thuộc tính href (Hypertext Reference) xác định đường dẫn URL đích khi người dùng nhấp vào liên kết.`
+          },
+          {
+            level: `NB`,
+            prompt: `Để liên kết mở trang web đích trong một thẻ (tab) trình duyệt mới thay vì ghi đè lên tab hiện tại, ta gán giá trị nào cho thuộc tính target của thẻ <a>?`,
+            code: ``,
+            options: [
+              `_self`,
+              `_blank`,
+              `_newtab`,
+              `_top`
+            ],
+            correctIndex: 1,
+            explanation: `Giá trị _blank của thuộc tính target yêu cầu trình duyệt mở trang đích ở một tab hoặc cửa sổ mới; mặc định không khai báo là _self (mở ngay tại tab hiện tại).`
+          },
+          {
+            level: `NB`,
+            prompt: `Để tạo liên kết khi nhấp vào sẽ mở ứng dụng gửi thư điện tử tới địa chỉ lop12c3@example.com, cú pháp href nào đúng?`,
+            code: ``,
+            options: [
+              `href="email:lop12c3@example.com"`,
+              `href="mailto:lop12c3@example.com"`,
+              `href="send:lop12c3@example.com"`,
+              `href="lop12c3@example.com"`
+            ],
+            correctIndex: 1,
+            explanation: `Giao thức mailto: đặt trước địa chỉ email trong thuộc tính href giúp trình duyệt kích hoạt trình gửi thư mặc định với người nhận đã điền sẵn.`
+          },
+          {
+            level: `NB`,
+            prompt: `Đường dẫn dạng https://example.com/tailieu/ontap.html thuộc loại đường dẫn nào?`,
+            code: ``,
+            options: [
+              `Đường dẫn tương đối`,
+              `Đường dẫn tuyệt đối`,
+              `Đường dẫn nội bộ neo`,
+              `Đường dẫn rút gọn`
+            ],
+            correctIndex: 1,
+            explanation: `Đường dẫn tuyệt đối ghi đầy đủ giao thức (https://), tên miền (example.com) và đường dẫn đến tài nguyên trên Internet.`
+          },
+          {
+            level: `TH`,
+            prompt: `Trong thư mục gốc có tệp index.html và thư mục con baiviet chứa tệp tinhoc.html. Để liên kết từ index.html tới tinhoc.html bằng đường dẫn tương đối, ta viết thế nào?`,
+            code: ``,
+            options: [
+              `<a href="baiviet/tinhoc.html">Đọc bài</a>`,
+              `<a href="../baiviet/tinhoc.html">Đọc bài</a>`,
+              `<a href="tinhoc.html">Đọc bài</a>`,
+              `<a src="baiviet/tinhoc.html">Đọc bài</a>`
+            ],
+            correctIndex: 0,
+            explanation: `Vì index.html nằm cùng cấp với thư mục baiviet, đường dẫn tương đối đi vào thư mục con chỉ cần viết tên_thư_mục/tên_tệp.`
+          },
+          {
+            level: `TH`,
+            prompt: `Trang web có một phần mục được đánh dấu <h2 id="chuong2">Chương 2</h2>. Để tạo liên kết nhảy trực tiếp đến phần này trên cùng trang, ta viết mã nào?`,
+            code: ``,
+            options: [
+              `<a href="chuong2">Tới Chương 2</a>`,
+              `<a href="#chuong2">Tới Chương 2</a>`,
+              `<a id="#chuong2">Tới Chương 2</a>`,
+              `<a target="#chuong2">Tới Chương 2</a>`
+            ],
+            correctIndex: 1,
+            explanation: `Liên kết đến một định danh (bookmark) trên cùng trang sử dụng ký hiệu # đứng trước giá trị id của phần tử đích: href="#chuong2".`
+          },
+          {
+            level: `TH`,
+            prompt: `Tệp tintuc.html nằm bên trong thư mục con pages/. Muốn tạo liên kết từ tintuc.html quay ngược ra tệp index.html ở thư mục cha phía trên pages/, đường dẫn tương đối nào đúng?`,
+            code: ``,
+            options: [
+              `./index.html`,
+              `../index.html`,
+              `pages/index.html`,
+              `//index.html`
+            ],
+            correctIndex: 1,
+            explanation: `Ký hiệu ../ dùng để đi lên một cấp thư mục cha trong hệ thống đường dẫn tương đối.`
+          },
+          {
+            level: `VD`,
+            prompt: `Để biến hình ảnh logo.png (trong thư mục images/) thành một liên kết khi nhấp vào sẽ mở trang gioithieu.html, đoạn mã nào đúng?`,
+            code: ``,
+            options: [
+              `<a href="gioithieu.html"><img src="images/logo.png" alt="Logo"></a>`,
+              `<img src="images/logo.png" href="gioithieu.html">`,
+              `<a src="images/logo.png" href="gioithieu.html">Logo</a>`,
+              `<img href="gioithieu.html"><a src="images/logo.png"></a></img>`
+            ],
+            correctIndex: 0,
+            explanation: `Muốn hình ảnh trở thành liên kết, ta đặt thẻ <img> vào bên trong cặp thẻ <a href="gioithieu.html">...</a>.`
+          },
+          {
+            level: `VD`,
+            prompt: `Một học sinh viết <a href="lienhe">Liên hệ</a> với mong muốn cuộn xuống <footer id="lienhe"> cuối trang, nhưng khi bấm lại báo lỗi không tìm thấy tệp. Cần sửa thế nào?`,
+            code: ``,
+            options: [
+              `Thêm dấu chấm thành href=".lienhe"`,
+              `Thêm dấu thăng thành href="#lienhe"`,
+              `Đổi href thành src="lienhe"`,
+              `Thêm target="_self" vào thẻ <a>`
+            ],
+            correctIndex: 1,
+            explanation: `Không có dấu #, trình duyệt hiểu "lienhe" là tên một tệp tin riêng biệt. Phải viết href="#lienhe" để trỏ tới phần tử có id="lienhe" trên cùng trang.`
+          }
+        ]
+      },
+      {
+        id: 11,
+        code: `BÀI 11`,
+        title: `Đa phương tiện & iframe`,
+        summary: `Chèn ảnh img, âm thanh audio, video và nhúng khung nội tuyến iframe (YouTube, bản đồ, trang web khác).`,
+        questions: [
+          {
+            level: `NB`,
+            prompt: `Trong thẻ <img>, thuộc tính alt có vai trò gì?`,
+            code: ``,
+            options: [
+              `Đặt đường dẫn tới tệp hình ảnh.`,
+              `Cung cấp văn bản thay thế mô tả nội dung ảnh khi ảnh không tải được và hỗ trợ trình đọc màn hình.`,
+              `Tự động co giãn kích thước ảnh vừa khung.`,
+              `Tạo đường viền xung quanh hình ảnh.`
+            ],
+            correctIndex: 1,
+            explanation: `Thuộc tính alt (Alternative text) hiển thị văn bản mô tả nếu ảnh bị lỗi đường dẫn và giúp người khiếm thị hiểu nội dung ảnh qua trình đọc màn hình.`
+          },
+          {
+            level: `NB`,
+            prompt: `Thẻ HTML nào dùng để nhúng một tệp âm thanh (như .mp3, .wav) vào trang web?`,
+            code: ``,
+            options: [
+              `<sound>`,
+              `<audio>`,
+              `<mp3>`,
+              `<voice>`
+            ],
+            correctIndex: 1,
+            explanation: `HTML5 cung cấp thẻ <audio> để phát các tệp tin âm thanh trực tiếp trên trình duyệt.`
+          },
+          {
+            level: `NB`,
+            prompt: `Để hiển thị thanh điều khiển (nút phát, tạm dừng, âm lượng) cho thẻ <audio> hoặc <video>, cần thêm thuộc tính nào?`,
+            code: ``,
+            options: [
+              `controls`,
+              `buttons`,
+              `autoplay`,
+              `player`
+            ],
+            correctIndex: 0,
+            explanation: `Nếu không có thuộc tính controls, trình phát âm thanh/video sẽ không hiển thị nút bấm để người dùng tương tác.`
+          },
+          {
+            level: `NB`,
+            prompt: `Thẻ HTML nào tạo ra khung nội tuyến dùng để nhúng một trang web khác, bản đồ hoặc video YouTube vào trang web hiện tại?`,
+            code: ``,
+            options: [
+              `<iframe>`,
+              `<video>`,
+              `<window>`,
+              `<subpage>`
+            ],
+            correctIndex: 0,
+            explanation: `Thẻ <iframe> (Inline Frame) cho phép nhúng một tài liệu HTML hoặc nội dung trực tuyến khác (như video YouTube, bản đồ) vào trong trang web.`
+          },
+          {
+            level: `NB`,
+            prompt: `Thuộc tính poster trong thẻ <video> được dùng để làm gì?`,
+            code: ``,
+            options: [
+              `Gắn liên kết tải về video.`,
+              `Đặt hình ảnh đại diện hiển thị trước khi video bắt đầu phát.`,
+              `Chèn phụ đề cho video.`,
+              `Lặp lại video vô hạn.`
+            ],
+            correctIndex: 1,
+            explanation: `Thuộc tính poster="duong_dan_anh" hiển thị một khung hình ảnh đại diện đẹp mắt khi video chưa được bấm phát.`
+          },
+          {
+            level: `TH`,
+            prompt: `Nhận định nào sau đây đúng về cấu trúc thẻ <img> trong HTML?`,
+            code: `<img src="images/truong.jpg" alt="Cổng trường THPT">`,
+            options: [
+              `Thẻ <img> bắt buộc phải có thẻ đóng </img> đi kèm.`,
+              `Thẻ <img> là thẻ đơn (void element), không có thẻ đóng tương ứng.`,
+              `Đường dẫn trong src="images/truong.jpg" là đường dẫn tuyệt đối.`,
+              `Thuộc tính alt luôn hiện đè lên giữa bức ảnh.`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ <img> là thẻ đơn không có thẻ đóng </img>, và đường dẫn images/truong.jpg là đường dẫn tương đối.`
+          },
+          {
+            level: `TH`,
+            prompt: `Vì sao trong thẻ <video> hoặc <audio>, người ta thường lồng nhiều thẻ <source> với các định dạng khác nhau?`,
+            code: `<audio controls>\n  <source src="nhac.ogg" type="audio/ogg">\n  <source src="nhac.mp3" type="audio/mpeg">\n</audio>`,
+            options: [
+              `Để phát đồng thời cả hai bài nhạc cùng lúc.`,
+              `Để trình duyệt tự chọn phát định dạng tệp đầu tiên mà nó hỗ trợ.`,
+              `Để tăng âm lượng của tệp âm thanh lên gấp đôi.`,
+              `Vì một tệp âm thanh bắt buộc phải tách làm hai phần.`
+            ],
+            correctIndex: 1,
+            explanation: `Các trình duyệt khác nhau có thể hỗ trợ định dạng tệp khác nhau; liệt kê nhiều <source> giúp đảm bảo khả năng tương thích tối đa.`
+          },
+          {
+            level: `TH`,
+            prompt: `Một bức ảnh gốc có kích thước 800 × 800 pixel (hình vuông). Nếu chèn vào trang web với <img src="anh.jpg" width="600" height="150">, điều gì xảy ra?`,
+            code: ``,
+            options: [
+              `Ảnh bị cắt xén mất 3/4 phần dưới nhưng không méo.`,
+              `Ảnh bị co ép biến dạng (méo/dẹt) do tỉ lệ 600:150 khác với tỉ lệ gốc 1:1.`,
+              `Trình duyệt tự động sửa height thành 600 để giữ hình vuông.`,
+              `Ảnh không hiển thị được.`
+            ],
+            correctIndex: 1,
+            explanation: `Khi ép cả width và height khác tỉ lệ gốc, trình duyệt kéo giãn/nén hình ảnh theo kích thước chỉ định gây méo hình. Nên chỉ đặt 1 chiều để chiều kia tự co giãn theo tỉ lệ.`
+          },
+          {
+            level: `VD`,
+            prompt: `Cần nhúng video trường học từ tệp media/gioithieu.mp4 rộng 640px, hiện thanh điều khiển, tự động phát lặp lại và tắt tiếng mặc định. Mã HTML nào đúng nhất?`,
+            code: ``,
+            options: [
+              `<video src="media/gioithieu.mp4" width="640" controls autoplay loop muted></video>`,
+              `<video href="media/gioithieu.mp4" width="640" controls repeat silent></video>`,
+              `<iframe src="media/gioithieu.mp4" width="640" controls autoplay></iframe>`,
+              `<audio src="media/gioithieu.mp4" width="640" controls loop></audio>`
+            ],
+            correctIndex: 0,
+            explanation: `Thẻ <video> dùng src cho đường dẫn tệp, kết hợp các thuộc tính boolean: controls (thanh điều khiển), autoplay (tự phát), loop (lặp lại), muted (tắt tiếng — giúp trình duyệt cho phép autoplay).`
+          },
+          {
+            level: `VD`,
+            prompt: `Để nhúng trang bản đồ bando.html vào trang chủ với chiều rộng 100% và chiều cao 400px, đoạn mã nào sau đây hợp lệ?`,
+            code: ``,
+            options: [
+              `<iframe src="bando.html" width="100%" height="400" title="Bản đồ trường"></iframe>`,
+              `<video src="bando.html" width="100%" height="400"></video>`,
+              `<img src="bando.html" width="100%" height="400" alt="Bản đồ">`,
+              `<frame href="bando.html" width="100%" height="400">Bản đồ</frame>`
+            ],
+            correctIndex: 0,
+            explanation: `Thẻ <iframe> với thuộc tính src trỏ tới trang cần nhúng, kèm width, height và title (mô tả khung cho khả năng truy cập).`
+          }
+        ]
+      },
+      {
+        id: 12,
+        code: `BÀI 12`,
+        title: `Biểu mẫu form`,
+        summary: `Thẻ form, label, các kiểu input (text, password, radio, checkbox, submit, reset), textarea và danh sách select/option.`,
+        questions: [
+          {
+            level: `NB`,
+            prompt: `Thẻ HTML nào đóng vai trò là khung bao ngoài chứa các trường nhập liệu để thu thập và gửi dữ liệu người dùng?`,
+            code: ``,
+            options: [
+              `<input>`,
+              `<form>`,
+              `<fieldset>`,
+              `<table-form>`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ <form> bao bọc toàn bộ các điều khiển nhập liệu và xác định nơi gửi dữ liệu (action) cùng phương thức gửi (method).`
+          },
+          {
+            level: `NB`,
+            prompt: `Để tạo ô nhập mật khẩu sao cho các ký tự người dùng gõ được ẩn đi bằng dấu chấm hoặc dấu sao, ta đặt type của <input> là gì?`,
+            code: ``,
+            options: [
+              `type="text"`,
+              `type="secret"`,
+              `type="password"`,
+              `type="hidden"`
+            ],
+            correctIndex: 2,
+            explanation: `<input type="password"> tạo ô nhập văn bản một dòng có che giấu ký tự hiển thị trên màn hình.`
+          },
+          {
+            level: `NB`,
+            prompt: `Loại điều khiển nhập liệu nào cho phép người dùng tích chọn nhiều phương án cùng lúc (ví dụ chọn nhiều sở thích)?`,
+            code: ``,
+            options: [
+              `type="radio"`,
+              `type="checkbox"`,
+              `type="submit"`,
+              `type="option"`
+            ],
+            correctIndex: 1,
+            explanation: `Hộp kiểm (checkbox) cho phép chọn không, một hoặc nhiều phương án đồng thời; còn nút chọn (radio) chỉ cho chọn 1 phương án trong nhóm.`
+          },
+          {
+            level: `NB`,
+            prompt: `Để tạo một danh sách thả xuống (dropdown) cho phép học sinh chọn lớp (12C3, 12C4, 12C5), ta dùng cặp thẻ nào?`,
+            code: ``,
+            options: [
+              `<select> và <option>`,
+              `<ul> và <li>`,
+              `<input> và <datalist-item>`,
+              `<form> và <choice>`
+            ],
+            correctIndex: 0,
+            explanation: `Cặp thẻ <select> tạo khung danh sách thả xuống, bên trong chứa các thẻ <option> đại diện cho từng lựa chọn.`
+          },
+          {
+            level: `NB`,
+            prompt: `Thẻ nào cho phép người dùng nhập văn bản nhiều dòng (ví dụ khung "Góp ý" hoặc "Mô tả bản thân")?`,
+            code: ``,
+            options: [
+              `<input type="longtext">`,
+              `<textarea>`,
+              `<textbox>`,
+              `<p editable>`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ <textarea rows="..." cols="..."> tạo vùng nhập văn bản nhiều dòng có thể co giãn kích thước.`
+          },
+          {
+            level: `TH`,
+            prompt: `Trong đoạn mã sau, thuộc tính for="hoten" trên thẻ <label> có tác dụng gì?`,
+            code: `<label for="hoten">Họ và tên:</label>\n<input type="text" id="hoten" name="fullname">`,
+            options: [
+              `Bắt buộc người dùng phải nhập đủ họ tên mới gửi được biểu mẫu.`,
+              `Liên kết nhãn với ô nhập có id="hoten"; khi nhấp chuột vào chữ "Họ và tên:", con trỏ tự nhảy vào ô nhập.`,
+              `Đặt tên biến gửi lên máy chủ là hoten.`,
+              `Hiển thị chữ mờ "Họ và tên:" bên trong ô nhập.`
+            ],
+            correctIndex: 1,
+            explanation: `Khi giá trị for của <label> khớp với id của <input>, nhãn và ô nhập được gắn kết ngữ nghĩa, tăng tính tiện lợi khi thao tác và hỗ trợ trình đọc màn hình.`
+          },
+          {
+            level: `TH`,
+            prompt: `Biểu mẫu có 3 nút radio chọn giới tính (Nam, Nữ, Khác). Để đảm bảo người dùng chỉ chọn được DUY NHẤT 1 nút, cần đảm bảo điều kiện nào?`,
+            code: ``,
+            options: [
+              `Cả 3 nút radio phải có cùng giá trị thuộc tính id.`,
+              `Cả 3 nút radio phải có cùng giá trị thuộc tính name.`,
+              `Cả 3 nút radio phải có cùng giá trị thuộc tính value.`,
+              `Phải đặt mỗi nút vào một thẻ <form> riêng biệt.`
+            ],
+            correctIndex: 1,
+            explanation: `Các nút <input type="radio"> có cùng thuộc tính name sẽ tạo thành một nhóm loại trừ lẫn nhau: chọn nút này sẽ tự động bỏ chọn các nút khác trong nhóm.`
+          },
+          {
+            level: `TH`,
+            prompt: `Khi gửi thông tin đăng nhập (có mật khẩu) từ <form>, vì sao nên sử dụng method="POST" thay vì method="GET"?`,
+            code: ``,
+            options: [
+              `Vì GET không gửi được ký tự chữ cái tiếng Anh.`,
+              `Vì GET gắn thẳng dữ liệu lên thanh địa chỉ URL gây lộ mật khẩu, còn POST gửi dữ liệu trong phần thân gói tin HTTP.`,
+              `Vì POST tự động mã hóa vĩnh viễn mọi dữ liệu mà không cần HTTPS.`,
+              `Vì GET chỉ dùng cho nút reset.`
+            ],
+            correctIndex: 1,
+            explanation: `Phương thức GET nối các cặp name=value vào URL (hiển thị trên lịch sử trình duyệt), không an toàn cho mật khẩu và giới hạn độ dài; POST truyền dữ liệu qua thân yêu cầu HTTP.`
+          },
+          {
+            level: `VD`,
+            prompt: `Cần tạo một ô nhập Email bắt buộc phải điền trước khi gửi biểu mẫu và hiển thị gợi ý mờ ten@example.com bên trong ô. Mã HTML nào đúng?`,
+            code: ``,
+            options: [
+              `<input type="email" name="email" placeholder="ten@example.com" required>`,
+              `<input type="text" name="email" value="ten@example.com" needed>`,
+              `<input type="mail" placeholder="ten@example.com" must>`,
+              `<textarea type="email" hint="ten@example.com" required></textarea>`
+            ],
+            correctIndex: 0,
+            explanation: `type="email" kiểm tra định dạng email, placeholder tạo chữ gợi ý mờ khi ô trống, và thuộc tính required bắt buộc người dùng phải nhập giá trị.`
+          },
+          {
+            level: `VD`,
+            prompt: `Cho đoạn mã biểu mẫu sau. Khi trang vừa tải xong, danh sách hiển thị lớp nào và nút "Làm mới" có chức năng gì?`,
+            code: `<form>\n  <select name="lop">\n    <option value="12C3">12C3</option>\n    <option value="12C4" selected>12C4</option>\n  </select>\n  <input type="reset" value="Làm mới">\n</form>`,
+            options: [
+              `Mặc định chọn 12C3; nút "Làm mới" gửi dữ liệu lên máy chủ.`,
+              `Mặc định chọn 12C4; nút "Làm mới" khôi phục các trường trong biểu mẫu về trạng thái mặc định ban đầu.`,
+              `Danh sách trống; nút "Làm mới" tải lại toàn bộ trang web.`,
+              `Mặc định chọn 12C4; nút "Làm mới" xóa vĩnh viễn thẻ <option>.`
+            ],
+            correctIndex: 1,
+            explanation: `Thuộc tính selected đặt 12C4 là lựa chọn mặc định khi tải trang; <input type="reset"> đặt lại toàn bộ giá trị trong <form> về mặc định.`
+          }
+        ]
+      },
+      {
+        id: 13,
+        code: `BÀI 13`,
+        title: `Khái niệm & vai trò CSS`,
+        summary: `Khái niệm Cascading Style Sheets, vai trò tách nội dung và trình bày, 3 cách áp dụng CSS (Inline, Internal, External) và độ ưu tiên bộ chọn.`,
+        questions: [
+          {
+            level: `NB`,
+            prompt: `CSS là viết tắt của cụm từ tiếng Anh nào?`,
+            code: ``,
+            options: [
+              `Computer Style System`,
+              `Cascading Style Sheets`,
+              `Creative Sheet Syntax`,
+              `Coded Style Structure`
+            ],
+            correctIndex: 1,
+            explanation: `CSS là viết tắt của Cascading Style Sheets — ngôn ngữ định dạng bảng kiểu xếp tầng dùng để tạo kiểu dáng cho tài liệu HTML.`
+          },
+          {
+            level: `NB`,
+            prompt: `Cấu trúc cú pháp chuẩn của một quy tắc CSS bao gồm những thành phần nào?`,
+            code: ``,
+            options: [
+              `Tên thẻ (thuộc tính = giá trị)`,
+              `Bộ chọn { thuộc_tính: giá_trị; }`,
+              `{ bộ_chọn: giá_trị }`,
+              `<style bộ_chọn="giá_trị">`
+            ],
+            correctIndex: 1,
+            explanation: `Mỗi quy tắc CSS gồm bộ chọn (Selector) đứng trước cặp ngoặc nhọn { ... }, bên trong là các khai báo dạng thuộc_tính: giá_trị; phân tách bằng dấu chấm phẩy.`
+          },
+          {
+            level: `NB`,
+            prompt: `Để liên kết một tệp CSS ngoài (style.css) vào phần <head> của trang HTML, ta dùng thẻ nào?`,
+            code: ``,
+            options: [
+              `<style src="style.css">`,
+              `<link rel="stylesheet" href="style.css">`,
+              `<css href="style.css">`,
+              `<script src="style.css">\x3c/script>`
+            ],
+            correctIndex: 1,
+            explanation: `Thẻ đơn <link rel="stylesheet" href="style.css"> đặt trong <head> là cách chuẩn để gắn tệp External CSS vào trang web.`
+          },
+          {
+            level: `NB`,
+            prompt: `Khi viết quy tắc CSS nhắm tới một lớp (Class Selector) có tên là "thongbao", ta phải đặt ký tự nào ngay trước tên lớp?`,
+            code: ``,
+            options: [
+              `Dấu thăng (#thongbao)`,
+              `Dấu chấm (.thongbao)`,
+              `Dấu sao (*thongbao)`,
+              `Dấu hai chấm (:thongbao)`
+            ],
+            correctIndex: 1,
+            explanation: `Bộ chọn lớp (class) bắt đầu bằng dấu chấm (.), áp dụng được cho nhiều phần tử có cùng thuộc tính class="thongbao".`
+          },
+          {
+            level: `NB`,
+            prompt: `Ký hiệu nào đứng trước tên định danh để viết bộ chọn ID (ID Selector) trong CSS?`,
+            code: ``,
+            options: [
+              `Dấu chấm (.)`,
+              `Dấu thăng (#)`,
+              `Dấu @`,
+              `Dấu gạch dưới (_)`
+            ],
+            correctIndex: 1,
+            explanation: `Bộ chọn định danh ID bắt đầu bằng dấu thăng (#), ví dụ #banner áp dụng cho phần tử duy nhất có id="banner".`
+          },
+          {
+            level: `TH`,
+            prompt: `Vai trò cốt lõi của việc sử dụng CSS trong phát triển website là gì?`,
+            code: ``,
+            options: [
+              `Thay thế hoàn toàn ngôn ngữ HTML để lưu trữ nội dung văn bản.`,
+              `Tách biệt phần cấu trúc nội dung (HTML) khỏi phần trình bày giao diện (CSS), giúp dễ bảo trì và tái sử dụng.`,
+              `Tăng tốc độ kết nối Internet của người dùng.`,
+              `Xử lý cơ sở dữ liệu trên máy chủ.`
+            ],
+            correctIndex: 1,
+            explanation: `CSS tách rời nội dung và hình thức trình bày: mã HTML gọn nhẹ mang ngữ nghĩa, còn CSS kiểm soát màu sắc, phông chữ và bố cục.`
+          },
+          {
+            level: `TH`,
+            prompt: `Một website tin tức trường học gồm 30 trang HTML đều muốn dùng chung một giao diện tiêu đề và bảng màu. Cách áp dụng CSS nào hiệu quả nhất?`,
+            code: ``,
+            options: [
+              `Dùng Inline CSS (thuộc tính style) trên từng thẻ của cả 30 trang.`,
+              `Dùng Internal CSS (thẻ <style>) chép lặp lại vào <head> của cả 30 trang.`,
+              `Dùng External CSS viết trong 1 tệp .css riêng và dùng <link> gắn vào cả 30 trang.`,
+              `Dùng thuộc tính font và bgcolor trực tiếp của HTML cũ.`
+            ],
+            correctIndex: 2,
+            explanation: `External CSS giúp tập trung quy tắc giao diện ở một tệp duy nhất; khi cần đổi màu hoặc phông chữ toàn site, chỉ cần sửa 1 tệp .css.`
+          },
+          {
+            level: `TH`,
+            prompt: `Một phần tử <p id="intro" class="note"> chịu tác động đồng thời bởi 3 quy tắc CSS sau (không có !important). Chữ sẽ hiển thị màu nào?`,
+            code: `p { color: black; }\n.note { color: blue; }\n#intro { color: green; }`,
+            options: [
+              `Màu đen (black)`,
+              `Màu xanh dương (blue)`,
+              `Màu xanh lá (green)`,
+              `Báo lỗi xung đột không hiển thị màu`
+            ],
+            correctIndex: 2,
+            explanation: `Theo quy tắc độ ưu tiên (Specificity) trong CSS: bộ chọn #id có độ ưu tiên cao hơn .class, và .class cao hơn bộ chọn tên thẻ (p).`
+          },
+          {
+            level: `VD`,
+            prompt: `Trong thẻ <style>, học sinh viết hai quy tắc cho thẻ <h1> như bên dưới. Kết quả hiển thị của thẻ <h1> là gì?`,
+            code: `h1 { color: blue; font-size: 28px; }\nh1 { color: red; }`,
+            options: [
+              `Chữ màu xanh dương, cỡ chữ 28px.`,
+              `Chữ màu đỏ, cỡ chữ 28px.`,
+              `Chữ màu đỏ, mất cỡ chữ 28px về mặc định.`,
+              `Chữ màu tím do pha trộn hai màu.`
+            ],
+            correctIndex: 1,
+            explanation: `Theo tính xếp tầng (Cascading), với cùng độ ưu tiên, quy tắc viết sau ghi đè thuộc tính trùng lặp (color: red ghi đè blue), còn thuộc tính không trùng (font-size: 28px) vẫn được giữ nguyên.`
+          },
+          {
+            level: `VD`,
+            prompt: `Để đặt phông chữ sans-serif cho cả ba loại thẻ <h1>, <h2> và <p> chỉ bằng MỘT quy tắc CSS (bộ chọn nhóm), cách viết nào đúng?`,
+            code: ``,
+            options: [
+              `h1, h2, p { font-family: sans-serif; }`,
+              `h1 + h2 + p { font-family: sans-serif; }`,
+              `h1 h2 p { font-family: sans-serif; }`,
+              `(h1; h2; p) { font-family: sans-serif; }`
+            ],
+            correctIndex: 0,
+            explanation: `Bộ chọn nhóm (Grouping Selector) liệt kê các bộ chọn ngăn cách nhau bởi dấu phẩy (,). Khoảng trắng không có dấu phẩy là bộ chọn hậu duệ (con cháu).`
+          }
+        ]
+      },
+      {
+        id: 14,
+        code: `BÀI 14`,
+        title: `Định dạng văn bản bằng CSS`,
+        summary: `Thuộc tính font-family, font-size, font-weight, font-style, color, text-align, line-height, text-decoration, text-indent và tính kế thừa.`,
+        questions: [
+          {
+            level: `NB`,
+            prompt: `Thuộc tính CSS nào dùng để thiết lập màu sắc cho chữ (văn bản) của phần tử?`,
+            code: ``,
+            options: [
+              `background-color`,
+              `text-color`,
+              `color`,
+              `font-color`
+            ],
+            correctIndex: 2,
+            explanation: `Trong CSS, thuộc tính color dùng để đổi màu chữ, còn background-color dùng để đổi màu nền.`
+          },
+          {
+            level: `NB`,
+            prompt: `Để căn giữa nội dung văn bản theo chiều ngang trong một phần tử tiêu đề hoặc đoạn văn, ta viết quy tắc nào?`,
+            code: ``,
+            options: [
+              `align: center;`,
+              `text-align: center;`,
+              `center-text: true;`,
+              `margin-text: center;`
+            ],
+            correctIndex: 1,
+            explanation: `Thuộc tính text-align nhận các giá trị left, right, center, justify để căn lề ngang cho văn bản.`
+          },
+          {
+            level: `NB`,
+            prompt: `Thuộc tính CSS nào quy định kích thước (cỡ) chữ của văn bản?`,
+            code: ``,
+            options: [
+              `text-size`,
+              `font-size`,
+              `font-scale`,
+              `size`
+            ],
+            correctIndex: 1,
+            explanation: `Thuộc tính font-size dùng để thiết lập cỡ chữ theo các đơn vị như px, pt, em, rem hoặc %.`
+          },
+          {
+            level: `NB`,
+            prompt: `Để làm chữ hiển thị in đậm bằng CSS, ta sử dụng cặp thuộc tính - giá trị nào?`,
+            code: ``,
+            options: [
+              `font-style: bold;`,
+              `font-weight: bold;`,
+              `text-bold: on;`,
+              `font-family: bold;`
+            ],
+            correctIndex: 1,
+            explanation: `Thuộc tính font-weight điều chỉnh độ đậm nhạt của chữ (bold tương đương 700, normal tương đương 400). font-style dùng cho chữ nghiêng (italic).`
+          },
+          {
+            level: `NB`,
+            prompt: `Liên kết tạo bởi thẻ <a> mặc định có đường gạch chân bên dưới. Thuộc tính CSS nào dùng để loại bỏ đường gạch chân này?`,
+            code: ``,
+            options: [
+              `underline: none;`,
+              `text-decoration: none;`,
+              `border-bottom: 0;`,
+              `font-style: normal;`
+            ],
+            correctIndex: 1,
+            explanation: `Thuộc tính text-decoration: none thường dùng cho thẻ <a> để xóa bỏ đường gạch chân mặc định của liên kết.`
+          },
+          {
+            level: `TH`,
+            prompt: `Khai báo CSS dưới đây có ý nghĩa như thế nào khi trình duyệt hiển thị trang web?`,
+            code: `body { font-family: "Times New Roman", Times, serif; }`,
+            options: [
+              `Trình duyệt ghép cả 3 phông chữ thành một phông mới.`,
+              `Ưu tiên hiển thị Times New Roman; nếu máy người dùng không có sẽ dùng Times, cuối cùng dùng họ phông có chân mặc định (serif).`,
+              `Chỉ áp dụng Times New Roman cho tiêu đề, Times cho đoạn văn.`,
+              `Báo lỗi vì có dấu ngoặc kép quanh Times New Roman.`
+            ],
+            correctIndex: 1,
+            explanation: `Danh sách phông dự phòng (font fallback) phân tách bằng dấu phẩy giúp trình duyệt chọn phông đầu tiên khả dụng trên máy người dùng; tên phông có khoảng trắng đặt trong dấu ngoặc kép.`
+          },
+          {
+            level: `TH`,
+            prompt: `Nhận định nào sau đây phân biệt đúng tác dụng của color: #FF0000; và background-color: #FF0000;?`,
+            code: ``,
+            options: [
+              `Cả hai đều tô màu nền đỏ cho đoạn văn bản.`,
+              `color: #FF0000 đặt màu chữ là đỏ; background-color: #FF0000 đặt màu nền của phần tử là đỏ.`,
+              `color: #FF0000 đặt màu nền đỏ; background-color đặt màu viền đỏ.`,
+              `Mã #FF0000 là màu xanh dương chứ không phải màu đỏ.`
+            ],
+            correctIndex: 1,
+            explanation: `Trong hệ màu HEX #RRGGBB, #FF0000 là màu đỏ thuần. Thuộc tính color tác động lên chữ, còn background-color tác động lên vùng nền.`
+          },
+          {
+            level: `TH`,
+            prompt: `Thuộc tính line-height: 1.6; trong CSS có tác dụng gì đối với đoạn văn bản?`,
+            code: ``,
+            options: [
+              `Thụt đầu dòng 1.6cm cho dòng đầu tiên.`,
+              `Đặt chiều cao mỗi dòng bằng 1.6 lần cỡ chữ hiện tại, giúp khoảng cách giữa các dòng thoáng hơn.`,
+              `Tăng khoảng cách giữa các chữ cái lên 1.6 lần.`,
+              `Giới hạn đoạn văn chỉ có tối đa 1.6 dòng.`
+            ],
+            correctIndex: 1,
+            explanation: `line-height không kèm đơn vị (như 1.5 hay 1.6) nhân trực tiếp với font-size của phần tử để tạo khoảng cách dòng dễ đọc.`
+          },
+          {
+            level: `VD`,
+            prompt: `Một thẻ <div> cha có quy tắc div { color: #0F62FE; font-family: Arial, sans-serif; }. Bên trong có thẻ <p> không viết CSS riêng nhưng vẫn có chữ xanh và phông Arial. Đó là nhờ tính chất nào?`,
+            code: ``,
+            options: [
+              `Tính kế thừa (Inheritance) của các thuộc tính định dạng văn bản trong CSS.`,
+              `Tính đệ quy tự động của HTML.`,
+              `Vì thẻ <p> luôn mặc định có màu xanh #0F62FE.`,
+              `Nhờ từ khóa !important ẩn trong trình duyệt.`
+            ],
+            correctIndex: 0,
+            explanation: `Các thuộc tính định dạng chữ như color, font-family, font-size, line-height, text-align có tính kế thừa từ phần tử cha xuống các phần tử con bên trong.`
+          },
+          {
+            level: `VD`,
+            prompt: `Muốn định dạng mọi đoạn văn có class="baiviet" sao cho dòng đầu tiên thụt lề 32px, căn đều hai bên lề và in nghiêng, quy tắc CSS nào viết chuẩn xác?`,
+            code: ``,
+            options: [
+              `.baiviet { text-indent: 32px; text-align: justify; font-style: italic; }`,
+              `#baiviet { padding-left: 32px; text-align: center; font-weight: italic; }`,
+              `.baiviet { margin-first: 32px; align: both; font-style: oblique-bold; }`,
+              `baiviet { text-indent: 32px; text-align: justify; text-style: italic; }`
+            ],
+            correctIndex: 0,
+            explanation: `Bộ chọn lớp dùng dấu chấm (.baiviet); text-indent thụt lề dòng đầu tiên; text-align: justify căn đều hai bên; font-style: italic tạo chữ nghiêng.`
+          }
+        ]
+      }
+    ];
+
+    const CLASS_LIST = [`12C3`, `12C4`, `12C5`];
+    const OPTION_LETTERS = [`A`, `B`, `C`, `D`];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & SHIM API PERSISTENCE
+    // =========================================================================
+    let appState = {
+      currentUser: null,
+      records: [],
+      inProgressQuiz: null,
+      settings: {
+        studentPassword: `tin12`,
+        teacherPassword: `giaovien12`
+      }
+    };
+
+    let activeView = `login`;
+    let activeResultRecordId = null;
+    let reviewFilter = `all`;
+    let quizTimerInterval = null;
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          return await window.notebookAppApi.getAppState();
+        } catch (err) {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    async function savePersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host error
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. UTILITIES (XSS-SAFE ESCAPING, FORMATTING, LABELS)
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return ``;
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function getLevelName(level) {
+      if (level === `NB`) return `Nhận biết`;
+      if (level === `TH`) return `Thông hiểu`;
+      return `Vận dụng`;
+    }
+
+    function getLevelTagClass(level) {
+      if (level === `NB`) return `tag`;
+      if (level === `TH`) return `tag tag-warning`;
+      return `tag tag-neutral`;
+    }
+
+    function getClassification(score) {
+      if (score >= 9.0) return { label: `Xuất sắc`, tagClass: `tag tag-positive` };
+      if (score >= 8.0) return { label: `Giỏi`, tagClass: `tag tag-positive` };
+      if (score >= 6.5) return { label: `Khá`, tagClass: `tag` };
+      if (score >= 5.0) return { label: `Đạt yêu cầu`, tagClass: `tag tag-warning` };
+      return { label: `Cần ôn thêm`, tagClass: `tag tag-error` };
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const mm = String(Math.floor(s / 60)).padStart(2, `0`);
+      const ss = String(s % 60).padStart(2, `0`);
+      return `${mm}:${ss}`;
+    }
+
+    function formatDateDisplay(isoStr) {
+      const d = isoStr ? new Date(isoStr) : new Date();
+      if (Number.isNaN(d.getTime())) return `--/--/----`;
+      const dd = String(d.getDate()).padStart(2, `0`);
+      const mm = String(d.getMonth() + 1).padStart(2, `0`);
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, `0`);
+      const min = String(d.getMinutes()).padStart(2, `0`);
+      return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+    }
+
+    function refreshIcons() {
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 4. VIEW NAVIGATION & HEADER
+    // =========================================================================
+    function showView(viewName) {
+      activeView = viewName;
+      const views = [`login`, `hub`, `quiz`, `result`, `admin`];
+      views.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          if (v === viewName) el.classList.remove(`is-hidden`);
+          else el.classList.add(`is-hidden`);
+        }
+      });
+
+      if (viewName !== `quiz`) {
+        stopQuizTimer();
+      }
+      renderHeader();
+      refreshIcons();
+      window.scrollTo({ top: 0, behavior: `auto` });
+    }
+
+    function renderHeader() {
+      const container = document.getElementById(`header-actions`);
+      if (!container) return;
+      const user = appState.currentUser;
+      if (!user) {
+        container.innerHTML = `<span class="helper-text" id="header-guest-note">Chưa đăng nhập</span>`;
+        return;
+      }
+
+      if (user.role === `teacher`) {
+        container.innerHTML = `
+          <div class="user-chip">
+            <span class="user-chip-role">GIÁO VIÊN</span>
+            <span>Quản trị hệ thống</span>
+          </div>
+          <button type="button" class="btn btn-tertiary btn-compact" onclick="logoutUser()">
+            <i data-lucide="log-out" aria-hidden="true" width="16" height="16"></i>
+            <span>Đăng xuất</span>
+          </button>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="user-chip">
+            <span class="user-chip-role">LỚP ${escapeHtml(user.className)}</span>
+            <strong>${escapeHtml(user.name)}</strong>
+          </div>
+          <button type="button" class="btn btn-tertiary btn-compact" onclick="logoutUser()">
+            <i data-lucide="log-out" aria-hidden="true" width="16" height="16"></i>
+            <span>Đăng xuất</span>
+          </button>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 5. LOGIN & AUTHENTICATION
+    // =========================================================================
+    function renderLoginOverview() {
+      const el = document.getElementById(`login-lesson-overview`);
+      if (!el) return;
+      el.innerHTML = LESSONS.map((lesson) => `
+        <div class="flex-between" style="font-size: 0.875rem;">
+          <span><strong class="mono-kicker" style="margin-right: var(--space-sm);">${escapeHtml(lesson.code)}</strong> ${escapeHtml(lesson.title)}</span>
+          <span class="helper-text">10 câu</span>
+        </div>
+      `).join(``);
+
+      const hint = document.getElementById(`stu-pwd-hint`);
+      if (hint) {
+        hint.innerHTML = `Mật khẩu mặc định của lớp: <span class="code-inline">${escapeHtml(appState.settings.studentPassword)}</span> (có thể thay đổi trong mục Quản trị Giáo viên).`;
+      }
+    }
+
+    function switchLoginTab(tab) {
+      const stuTab = document.getElementById(`tab-login-student`);
+      const teaTab = document.getElementById(`tab-login-teacher`);
+      const stuForm = document.getElementById(`form-student-login`);
+      const teaForm = document.getElementById(`form-teacher-login`);
+
+      if (!stuTab || !teaTab || !stuForm || !teaForm) return;
+      if (tab === `student`) {
+        stuTab.classList.add(`is-active`);
+        stuTab.setAttribute(`aria-selected`, `true`);
+        teaTab.classList.remove(`is-active`);
+        teaTab.setAttribute(`aria-selected`, `false`);
+        stuForm.classList.remove(`is-hidden`);
+        teaForm.classList.add(`is-hidden`);
+      } else {
+        teaTab.classList.add(`is-active`);
+        teaTab.setAttribute(`aria-selected`, `true`);
+        stuTab.classList.remove(`is-active`);
+        stuTab.setAttribute(`aria-selected`, `false`);
+        teaForm.classList.remove(`is-hidden`);
+        stuForm.classList.add(`is-hidden`);
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isPwd = input.type === `password`;
+      input.type = isPwd ? `text` : `password`;
+      if (btn) {
+        btn.innerHTML = isPwd
+          ? `<i data-lucide="eye-off" aria-hidden="true" width="18" height="18"></i>`
+          : `<i data-lucide="eye" aria-hidden="true" width="18" height="18"></i>`;
+        refreshIcons();
+      }
+    }
+
+    function clearLoginErrors() {
+      [`stu-name`, `stu-class`, `stu-password`, `teacher-password`].forEach((id) => {
+        const inp = document.getElementById(id);
+        const err = document.getElementById(`err-${id}`);
+        if (inp) inp.classList.remove(`has-error`);
+        if (err) err.textContent = ``;
+      });
+      const sa = document.getElementById(`student-login-alert`);
+      const ta = document.getElementById(`teacher-login-alert`);
+      if (sa) sa.classList.add(`is-hidden`);
+      if (ta) ta.classList.add(`is-hidden`);
+    }
+
+    function setFieldError(inputId, msg) {
+      const inp = document.getElementById(inputId);
+      const err = document.getElementById(`err-${inputId}`);
+      if (inp) inp.classList.add(`has-error`);
+      if (err) err.textContent = msg;
+    }
+
+    function handleStudentLogin(event) {
+      event.preventDefault();
+      clearLoginErrors();
+
+      const nameEl = document.getElementById(`stu-name`);
+      const classEl = document.getElementById(`stu-class`);
+      const pwdEl = document.getElementById(`stu-password`);
+      if (!nameEl || !classEl || !pwdEl) return;
+
+      const name = nameEl.value.trim();
+      const className = classEl.value.trim();
+      const password = pwdEl.value.trim();
+
+      let hasError = false;
+      if (name.length < 2) {
+        setFieldError(`stu-name`, `Vui lòng nhập đầy đủ Họ và tên học sinh (ít nhất 2 ký tự).`);
+        hasError = true;
+      }
+      if (!CLASS_LIST.includes(className)) {
+        setFieldError(`stu-class`, `Vui lòng chọn Lớp (12C3, 12C4 hoặc 12C5).`);
+        hasError = true;
+      }
+      if (!password) {
+        setFieldError(`stu-password`, `Vui lòng nhập Mật khẩu đăng nhập lớp.`);
+        hasError = true;
+      } else if (password !== appState.settings.studentPassword) {
+        setFieldError(`stu-password`, `Mật khẩu không chính xác. Vui lòng kiểm tra lại (mặc định: ${appState.settings.studentPassword}).`);
+        hasError = true;
+      }
+
+      if (hasError) {
+        const alertBox = document.getElementById(`student-login-alert`);
+        const alertText = document.getElementById(`student-login-alert-text`);
+        if (alertBox && alertText) {
+          alertText.textContent = `Không thể đăng nhập: vui lòng kiểm tra các trường thông tin báo đỏ bên dưới.`;
+          alertBox.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+
+      appState.currentUser = {
+        name,
+        className,
+        role: `student`,
+        loginAt: new Date().toISOString()
+      };
+      savePersistedState();
+      renderHub();
+      showView(`hub`);
+    }
+
+    function handleTeacherLogin(event) {
+      event.preventDefault();
+      clearLoginErrors();
+
+      const pwdEl = document.getElementById(`teacher-password`);
+      if (!pwdEl) return;
+      const password = pwdEl.value.trim();
+
+      if (!password) {
+        setFieldError(`teacher-password`, `Vui lòng nhập mật khẩu Quản trị Giáo viên.`);
+        return;
+      }
+      if (password !== appState.settings.teacherPassword) {
+        setFieldError(`teacher-password`, `Mật khẩu quản trị không đúng (mặc định: ${appState.settings.teacherPassword}).`);
+        const alertBox = document.getElementById(`teacher-login-alert`);
+        const alertText = document.getElementById(`teacher-login-alert-text`);
+        if (alertBox && alertText) {
+          alertText.textContent = `Sai mật khẩu Quản trị Giáo viên. Vui lòng thử lại.`;
+          alertBox.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+
+      appState.currentUser = {
+        name: `Giáo viên`,
+        className: `GV`,
+        role: `teacher`,
+        loginAt: new Date().toISOString()
+      };
+      savePersistedState();
+      renderAdminDashboard();
+      showView(`admin`);
+    }
+
+    function logoutUser() {
+      stopQuizTimer();
+      appState.currentUser = null;
+      appState.inProgressQuiz = null;
+      savePersistedState();
+      clearLoginErrors();
+      const stuPwd = document.getElementById(`stu-password`);
+      const teaPwd = document.getElementById(`teacher-password`);
+      if (stuPwd) stuPwd.value = ``;
+      if (teaPwd) teaPwd.value = ``;
+      renderLoginOverview();
+      showView(`login`);
+    }
+
+    // =========================================================================
+    // 6. STUDENT LESSON HUB
+    // =========================================================================
+    function getStudentRecords(user) {
+      if (!user) return [];
+      return appState.records.filter(
+        (r) => r.studentName.toLowerCase() === user.name.toLowerCase() && r.className === user.className
+      );
+    }
+
+    function renderHub() {
+      const user = appState.currentUser;
+      if (!user || user.role !== `student`) return;
+
+      const myRecords = getStudentRecords(user);
+      const completedLessonIds = new Set(myRecords.map((r) => r.lessonId));
+
+      const completedEl = document.getElementById(`hub-completed-count`);
+      const avgEl = document.getElementById(`hub-avg-score`);
+      if (completedEl) completedEl.textContent = `${completedLessonIds.size}/7`;
+      if (avgEl) {
+        if (myRecords.length === 0) {
+          avgEl.textContent = `--`;
+        } else {
+          const sum = myRecords.reduce((acc, r) => acc + r.score, 0);
+          avgEl.textContent = (sum / myRecords.length).toFixed(1);
+        }
+      }
+
+      // Resume banner
+      const resumeBanner = document.getElementById(`hub-resume-banner`);
+      const resumeText = document.getElementById(`hub-resume-text`);
+      if (resumeBanner && resumeText) {
+        if (appState.inProgressQuiz) {
+          const lesson = LESSONS.find((l) => l.id === appState.inProgressQuiz.lessonId);
+          const answeredCount = appState.inProgressQuiz.answers.filter((a) => a !== -1).length;
+          resumeText.textContent = `Bạn đang làm dở ${lesson ? `${lesson.code}: ${lesson.title}` : `bài học`} (${answeredCount}/10 câu đã chọn).`;
+          resumeBanner.classList.remove(`is-hidden`);
+        } else {
+          resumeBanner.classList.add(`is-hidden`);
+        }
+      }
+
+      // Lesson cards
+      const grid = document.getElementById(`lesson-cards-grid`);
+      if (grid) {
+        grid.innerHTML = LESSONS.map((lesson) => {
+          const lessonRecords = myRecords.filter((r) => r.lessonId === lesson.id);
+          const latestRecord = lessonRecords.length > 0 ? lessonRecords[0] : null;
+          const bestScore = lessonRecords.length > 0 ? Math.max(...lessonRecords.map((r) => r.score)) : null;
+
+          let statusTag = `<span class="tag tag-neutral">Chưa làm</span>`;
+          if (bestScore !== null) {
+            const cls = getClassification(bestScore);
+            statusTag = `<span class="${cls.tagClass}">Cao nhất: ${bestScore.toFixed(1)}đ</span>`;
+          }
+
+          return `
+            <article class="card-wrapper lesson-card ${bestScore !== null ? `is-completed` : ``}">
+              <div class="lesson-card-top">
+                <div class="lesson-card-header">
+                  <span class="label-mono">${escapeHtml(lesson.code)}</span>
+                  ${statusTag}
+                </div>
+                <h3 class="lesson-title">${escapeHtml(lesson.title)}</h3>
+                <p class="helper-text">${escapeHtml(lesson.summary)}</p>
+              </div>
+              <div class="stack-sm">
+                <div class="lesson-meta-row">
+                  <span>10 câu · 5 NB · 3 TH · 2 VD</span>
+                  <span>${lessonRecords.length} lượt làm</span>
+                </div>
+                <div class="lesson-card-actions">
+                  <button type="button" class="btn btn-primary btn-compact" onclick="startLessonQuiz(${lesson.id})" style="flex: 1;">
+                    <span>${latestRecord ? `Làm lại bài` : `Bắt đầu làm bài`}</span>
+                    <i data-lucide="play" aria-hidden="true" width="16" height="16"></i>
+                  </button>
+                  ${latestRecord ? `
+                    <button type="button" class="btn btn-secondary btn-compact" onclick="openResultView('${escapeHtml(latestRecord.id)}')">
+                      <span>Xem lời giải</span>
+                    </button>
+                  ` : ``}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      // Personal history table
+      const histCount = document.getElementById(`hub-history-count`);
+      const histContainer = document.getElementById(`hub-history-container`);
+      if (histCount) histCount.textContent = `${myRecords.length} lượt làm`;
+      if (histContainer) {
+        if (myRecords.length === 0) {
+          histContainer.innerHTML = `
+            <div class="notice notice-info" style="margin-bottom: 0;">
+              <i data-lucide="info" class="notice-icon-info" aria-hidden="true" width="18" height="18"></i>
+              <span>Bạn chưa hoàn thành lượt ôn tập nào. Hãy chọn một bài học từ Bài 8 đến Bài 14 ở trên để bắt đầu.</span>
+            </div>
+          `;
+        } else {
+          histContainer.innerHTML = `
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bài học</th>
+                    <th>Ngày làm bài</th>
+                    <th class="num-col">Thời gian</th>
+                    <th class="num-col">Số câu đúng</th>
+                    <th class="num-col">Điểm số</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${myRecords.map((r) => {
+                    const cls = getClassification(r.score);
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(r.lessonCode)}</strong> · ${escapeHtml(r.lessonTitle)}</td>
+                        <td>${escapeHtml(r.dateDisplay)}</td>
+                        <td class="num-col">${escapeHtml(formatDuration(r.durationSec))}</td>
+                        <td class="num-col">${r.correctCount}/${r.totalCount}</td>
+                        <td class="num-col"><span class="${cls.tagClass}">${r.score.toFixed(1)}</span></td>
+                        <td>
+                          <button type="button" class="btn btn-ghost btn-compact" onclick="openResultView('${escapeHtml(r.id)}')">
+                            <span>Xem chi tiết</span>
+                          </button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join(``)}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function goToHub() {
+      renderHub();
+      showView(`hub`);
+    }
+
+    // =========================================================================
+    // 7. ACTIVE QUIZ WORKSPACE
+    // =========================================================================
+    function startLessonQuiz(lessonId) {
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      if (!lesson) return;
+
+      appState.inProgressQuiz = {
+        lessonId: lesson.id,
+        answers: new Array(lesson.questions.length).fill(-1),
+        currentIndex: 0,
+        startedAt: Date.now()
+      };
+      savePersistedState();
+      renderQuizWorkspace();
+      startQuizTimer();
+      showView(`quiz`);
+    }
+
+    function resumeQuiz() {
+      if (!appState.inProgressQuiz) return;
+      renderQuizWorkspace();
+      startQuizTimer();
+      showView(`quiz`);
+    }
+
+    function discardInProgressQuiz() {
+      appState.inProgressQuiz = null;
+      savePersistedState();
+      renderHub();
+    }
+
+    function startQuizTimer() {
+      stopQuizTimer();
+      updateTimerDisplay();
+      quizTimerInterval = setInterval(updateTimerDisplay, 1000);
+    }
+
+    function stopQuizTimer() {
+      if (quizTimerInterval !== null) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById(`quiz-timer`);
+      if (!el || !appState.inProgressQuiz) return;
+      const elapsedSec = Math.floor((Date.now() - appState.inProgressQuiz.startedAt) / 1000);
+      el.textContent = formatDuration(elapsedSec);
+    }
+
+    function renderQuizWorkspace() {
+      const quiz = appState.inProgressQuiz;
+      if (!quiz) return;
+      const lesson = LESSONS.find((l) => l.id === quiz.lessonId);
+      if (!lesson) return;
+
+      const idx = quiz.currentIndex;
+      const q = lesson.questions[idx];
+      const answeredCount = quiz.answers.filter((a) => a !== -1).length;
+
+      const codeEl = document.getElementById(`quiz-lesson-code`);
+      const titleEl = document.getElementById(`quiz-lesson-title`);
+      const levelEl = document.getElementById(`quiz-level-tag`);
+      const counterEl = document.getElementById(`quiz-q-counter`);
+      const hintEl = document.getElementById(`quiz-answered-hint`);
+      const textEl = document.getElementById(`quiz-question-text`);
+      const codeBlockEl = document.getElementById(`quiz-code-block`);
+      const optionsEl = document.getElementById(`quiz-options-list`);
+      const progressBar = document.getElementById(`quiz-progress-bar`);
+      const mapGrid = document.getElementById(`quiz-map-grid`);
+      const warnBox = document.getElementById(`quiz-submit-warning`);
+
+      if (warnBox) warnBox.classList.add(`is-hidden`);
+      const submitBtn = document.getElementById(`btn-submit-quiz`);
+      if (submitBtn) {
+        submitBtn.dataset.armed = `false`;
+        submitBtn.innerHTML = `<span>Nộp bài &amp; Chấm điểm</span><i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>`;
+      }
+      const exitBtn = document.getElementById(`btn-exit-quiz`);
+      if (exitBtn) {
+        exitBtn.dataset.armed = `false`;
+        exitBtn.innerHTML = `<i data-lucide="log-out" aria-hidden="true" width="16" height="16"></i><span>Thoát về danh sách bài</span>`;
+      }
+
+      if (codeEl) codeEl.textContent = lesson.code;
+      if (titleEl) titleEl.textContent = lesson.title;
+      if (levelEl) {
+        levelEl.textContent = getLevelName(q.level);
+        levelEl.className = getLevelTagClass(q.level);
+      }
+      if (counterEl) counterEl.textContent = `Câu ${idx + 1} / ${lesson.questions.length}`;
+      if (hintEl) hintEl.textContent = `Đã chọn ${answeredCount} / ${lesson.questions.length} câu`;
+      if (progressBar) progressBar.style.width = `${(answeredCount / lesson.questions.length) * 100}%`;
+
+      if (textEl) textEl.textContent = q.prompt;
+      if (codeBlockEl) {
+        if (q.code && q.code.trim().length > 0) {
+          codeBlockEl.textContent = q.code;
+          codeBlockEl.classList.remove(`is-hidden`);
+        } else {
+          codeBlockEl.textContent = ``;
+          codeBlockEl.classList.add(`is-hidden`);
+        }
+      }
+
+      if (optionsEl) {
+        const selected = quiz.answers[idx];
+        optionsEl.innerHTML = q.options.map((opt, optIdx) => {
+          const isSelected = selected === optIdx;
+          return `
+            <button type="button" class="option-btn ${isSelected ? `is-selected` : ``}" onclick="selectQuizOption(${optIdx})" role="radio" aria-checked="${isSelected}">
+              <span class="option-key">${OPTION_LETTERS[optIdx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (mapGrid) {
+        mapGrid.innerHTML = lesson.questions.map((_, qIdx) => {
+          const isAnswered = quiz.answers[qIdx] !== -1;
+          const isCurrent = qIdx === idx;
+          return `
+            <button type="button" class="map-node ${isAnswered ? `is-answered` : ``} ${isCurrent ? `is-current` : ``}" onclick="jumpToQuestion(${qIdx})" aria-label="Câu ${qIdx + 1}">
+              ${qIdx + 1}
+            </button>
+          `;
+        }).join(``);
+      }
+
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === lesson.questions.length - 1;
+
+      refreshIcons();
+    }
+
+    function selectQuizOption(optIdx) {
+      if (!appState.inProgressQuiz) return;
+      appState.inProgressQuiz.answers[appState.inProgressQuiz.currentIndex] = optIdx;
+      savePersistedState();
+      renderQuizWorkspace();
+    }
+
+    function navigateQuestion(delta) {
+      if (!appState.inProgressQuiz) return;
+      const lesson = LESSONS.find((l) => l.id === appState.inProgressQuiz.lessonId);
+      if (!lesson) return;
+      const next = appState.inProgressQuiz.currentIndex + delta;
+      if (next >= 0 && next < lesson.questions.length) {
+        appState.inProgressQuiz.currentIndex = next;
+        savePersistedState();
+        renderQuizWorkspace();
+      }
+    }
+
+    function jumpToQuestion(qIdx) {
+      if (!appState.inProgressQuiz) return;
+      appState.inProgressQuiz.currentIndex = qIdx;
+      savePersistedState();
+      renderQuizWorkspace();
+    }
+
+    function handleExitQuizClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true" width="16" height="16"></i><span>Nhấp lần nữa để thoát</span>`;
+        refreshIcons();
+        return;
+      }
+      stopQuizTimer();
+      goToHub();
+    }
+
+    function handleSubmitQuizClick(btn) {
+      if (!appState.inProgressQuiz || !btn) return;
+      const unanswered = appState.inProgressQuiz.answers.filter((a) => a === -1).length;
+      const warnBox = document.getElementById(`quiz-submit-warning`);
+      const warnText = document.getElementById(`quiz-submit-warning-text`);
+
+      if (unanswered > 0 && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<span>Xác nhận nộp (${unanswered} câu trống)</span><i data-lucide="check-circle" aria-hidden="true" width="18" height="18"></i>`;
+        if (warnBox && warnText) {
+          warnText.textContent = `Còn ${unanswered} câu chưa chọn đáp án. Bạn có thể chọn tiếp hoặc nhấp "Xác nhận nộp" lần nữa để chấm điểm ngay.`;
+          warnBox.classList.remove(`is-hidden`);
+        }
+        refreshIcons();
+        return;
+      }
+
+      finalizeQuizSubmission();
+    }
+
+    function finalizeQuizSubmission() {
+      const quiz = appState.inProgressQuiz;
+      const user = appState.currentUser;
+      if (!quiz || !user) return;
+      const lesson = LESSONS.find((l) => l.id === quiz.lessonId);
+      if (!lesson) return;
+
+      stopQuizTimer();
+      const durationSec = Math.max(1, Math.floor((Date.now() - quiz.startedAt) / 1000));
+
+      let correctCount = 0;
+      let nbCorrect = 0;
+      let thCorrect = 0;
+      let vdCorrect = 0;
+
+      lesson.questions.forEach((q, idx) => {
+        const isCorrect = quiz.answers[idx] === q.correctIndex;
+        if (isCorrect) {
+          correctCount += 1;
+          if (q.level === `NB`) nbCorrect += 1;
+          else if (q.level === `TH`) thCorrect += 1;
+          else vdCorrect += 1;
+        }
+      });
+
+      const score = Number(((correctCount / lesson.questions.length) * 10).toFixed(1));
+      const nowIso = new Date().toISOString();
+
+      const record = {
+        id: `rec_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        studentName: user.name,
+        className: user.className,
+        lessonId: lesson.id,
+        lessonCode: lesson.code,
+        lessonTitle: lesson.title,
+        submittedAt: nowIso,
+        dateDisplay: formatDateDisplay(nowIso),
+        durationSec,
+        score,
+        correctCount,
+        totalCount: lesson.questions.length,
+        breakdown: {
+          nbCorrect,
+          nbTotal: 5,
+          thCorrect,
+          thTotal: 3,
+          vdCorrect,
+          vdTotal: 2
+        },
+        answers: [...quiz.answers]
+      };
+
+      appState.records.unshift(record);
+      appState.inProgressQuiz = null;
+      savePersistedState();
+
+      openResultView(record.id);
+    }
+
+    // =========================================================================
+    // 8. RESULT & DETAILED EXPLANATION VIEW
+    // =========================================================================
+    function openResultView(recordId) {
+      activeResultRecordId = recordId;
+      reviewFilter = `all`;
+      renderResultView();
+      showView(`result`);
+    }
+
+    function setReviewFilter(filter) {
+      reviewFilter = filter;
+      [`all`, `wrong`, `correct`].forEach((f) => {
+        const btn = document.getElementById(`res-filter-${f}`);
+        if (btn) {
+          if (f === filter) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+      renderResultView();
+    }
+
+    function renderResultView() {
+      const record = appState.records.find((r) => r.id === activeResultRecordId);
+      if (!record) return;
+      const lesson = LESSONS.find((l) => l.id === record.lessonId);
+      if (!lesson) return;
+
+      const labelEl = document.getElementById(`res-lesson-label`);
+      const scoreEl = document.getElementById(`res-score-big`);
+      const gradeEl = document.getElementById(`res-grade-tag`);
+      const metaEl = document.getElementById(`res-student-meta`);
+      const nbEl = document.getElementById(`res-nb-val`);
+      const thEl = document.getElementById(`res-th-val`);
+      const vdEl = document.getElementById(`res-vd-val`);
+      const listEl = document.getElementById(`res-review-list`);
+
+      const cls = getClassification(record.score);
+      if (labelEl) labelEl.textContent = `KẾT QUẢ ${record.lessonCode} · ${record.lessonTitle.toUpperCase()}`;
+      if (scoreEl) scoreEl.textContent = `${record.score.toFixed(1)} / 10`;
+      if (gradeEl) {
+        gradeEl.textContent = cls.label;
+        gradeEl.className = cls.tagClass;
+      }
+      if (metaEl) {
+        metaEl.textContent = `${record.studentName} · Lớp ${record.className} · Đúng ${record.correctCount}/${record.totalCount} câu · Thời gian: ${formatDuration(record.durationSec)} · ${record.dateDisplay}`;
+      }
+
+      if (nbEl) nbEl.textContent = `${record.breakdown.nbCorrect}/${record.breakdown.nbTotal}`;
+      if (thEl) thEl.textContent = `${record.breakdown.thCorrect}/${record.breakdown.thTotal}`;
+      if (vdEl) vdEl.textContent = `${record.breakdown.vdCorrect}/${record.breakdown.vdTotal}`;
+
+      // Update filter button counts
+      const wrongCount = record.totalCount - record.correctCount;
+      const btnAll = document.getElementById(`res-filter-all`);
+      const btnWrong = document.getElementById(`res-filter-wrong`);
+      const btnCorrect = document.getElementById(`res-filter-correct`);
+      if (btnAll) btnAll.textContent = `Tất cả (${record.totalCount})`;
+      if (btnWrong) btnWrong.textContent = `Chỉ câu sai (${wrongCount})`;
+      if (btnCorrect) btnCorrect.textContent = `Chỉ câu đúng (${record.correctCount})`;
+
+      const retryBtn = document.getElementById(`btn-retry-lesson`);
+      if (retryBtn) {
+        if (appState.currentUser && appState.currentUser.role === `teacher`) {
+          retryBtn.classList.add(`is-hidden`);
+        } else {
+          retryBtn.classList.remove(`is-hidden`);
+        }
+      }
+
+      if (!listEl) return;
+
+      const itemsHtml = lesson.questions.map((q, idx) => {
+        const userAns = record.answers[idx];
+        const isCorrect = userAns === q.correctIndex;
+        if (reviewFilter === `wrong` && isCorrect) return ``;
+        if (reviewFilter === `correct` && !isCorrect) return ``;
+
+        const statusTag = isCorrect
+          ? `<span class="tag tag-positive">Đúng · +1.0 điểm</span>`
+          : `<span class="tag tag-error">${userAns === -1 ? `Bỏ trống` : `Chưa đúng`} · 0.0 điểm</span>`;
+
+        const choicesHtml = q.options.map((opt, optIdx) => {
+          const isTrueOpt = optIdx === q.correctIndex;
+          const isUserOpt = optIdx === userAns;
+          let clsName = `review-choice`;
+          let marker = ``;
+
+          if (isTrueOpt) {
+            clsName += ` choice-correct`;
+            marker = `<span class="tag tag-positive">Đáp án đúng</span>`;
+          } else if (isUserOpt && !isTrueOpt) {
+            clsName += ` choice-wrong`;
+            marker = `<span class="tag tag-error">Bạn chọn</span>`;
+          }
+
+          return `
+            <div class="${clsName}">
+              <div class="flex-row" style="align-items: flex-start;">
+                <strong style="font-family: var(--font-label);">${OPTION_LETTERS[optIdx]}.</strong>
+                <span>${escapeHtml(opt)}</span>
+              </div>
+              ${marker}
+            </div>
+          `;
+        }).join(``);
+
+        return `
+          <article class="review-item ${isCorrect ? `is-correct` : `is-wrong`}">
+            <div class="flex-between">
+              <div class="flex-row">
+                <span class="label-mono">CÂU ${idx + 1}</span>
+                <span class="${getLevelTagClass(q.level)}">${getLevelName(q.level)}</span>
+              </div>
+              ${statusTag}
+            </div>
+            <div style="font-weight: 500; font-size: 1rem;">${escapeHtml(q.prompt)}</div>
+            ${q.code ? `<pre class="quiz-code-block" style="margin: 0;">${escapeHtml(q.code)}</pre>` : ``}
+            <div class="stack-sm">${choicesHtml}</div>
+            <div class="explanation-box">
+              <span class="label-mono" style="color: var(--primary); margin-bottom: var(--space-xs);">Giải thích chi tiết (SGK Tin học 12 KNTT)</span>
+              <div>${escapeHtml(q.explanation)}</div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      if (!itemsHtml.trim()) {
+        listEl.innerHTML = `
+          <div class="notice notice-info">
+            <i data-lucide="info" class="notice-icon-info" aria-hidden="true" width="18" height="18"></i>
+            <span>Không có câu hỏi nào thuộc bộ lọc hiện tại.</span>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = itemsHtml;
+      }
+
+      refreshIcons();
+    }
+
+    function retryCurrentResultLesson() {
+      const record = appState.records.find((r) => r.id === activeResultRecordId);
+      if (!record) return;
+      startLessonQuiz(record.lessonId);
+    }
+
+    // =========================================================================
+    // 9. TEACHER ADMIN DASHBOARD & EXCEL (.CSV) EXPORT
+    // =========================================================================
+    function getFilteredAdminRecords() {
+      const nameFilterEl = document.getElementById(`adm-filter-name`);
+      const classFilterEl = document.getElementById(`adm-filter-class`);
+      const lessonFilterEl = document.getElementById(`adm-filter-lesson`);
+
+      const nameQ = nameFilterEl ? nameFilterEl.value.trim().toLowerCase() : ``;
+      const classQ = classFilterEl ? classFilterEl.value : `all`;
+      const lessonQ = lessonFilterEl ? lessonFilterEl.value : `all`;
+
+      return appState.records.filter((r) => {
+        if (nameQ && !r.studentName.toLowerCase().includes(nameQ)) return false;
+        if (classQ !== `all` && r.className !== classQ) return false;
+        if (lessonQ !== `all` && String(r.lessonId) !== lessonQ) return false;
+        return true;
+      });
+    }
+
+    function renderAdminDashboard() {
+      const allRecords = appState.records;
+      const filtered = getFilteredAdminRecords();
+
+      // KPIs across all records
+      const kpiAttempts = document.getElementById(`adm-kpi-attempts`);
+      const kpiStudents = document.getElementById(`adm-kpi-students`);
+      const kpiAvg = document.getElementById(`adm-kpi-avg`);
+      const kpiPass = document.getElementById(`adm-kpi-pass`);
+      const pwdInput = document.getElementById(`adm-stu-pwd-input`);
+
+      if (pwdInput) pwdInput.value = appState.settings.studentPassword;
+
+      const uniqueStudents = new Set(allRecords.map((r) => `${r.studentName.toLowerCase()}__${r.className}`));
+      if (kpiAttempts) kpiAttempts.textContent = String(allRecords.length);
+      if (kpiStudents) kpiStudents.textContent = String(uniqueStudents.size);
+
+      if (allRecords.length === 0) {
+        if (kpiAvg) kpiAvg.textContent = `--`;
+        if (kpiPass) kpiPass.textContent = `--`;
+      } else {
+        const totalScore = allRecords.reduce((acc, r) => acc + r.score, 0);
+        const passCount = allRecords.filter((r) => r.score >= 5.0).length;
+        if (kpiAvg) kpiAvg.textContent = (totalScore / allRecords.length).toFixed(1);
+        if (kpiPass) kpiPass.textContent = `${Math.round((passCount / allRecords.length) * 100)}%`;
+      }
+
+      // Class breakdown chart
+      const chartEl = document.getElementById(`adm-class-chart`);
+      if (chartEl) {
+        chartEl.innerHTML = CLASS_LIST.map((clsName, idx) => {
+          const clsRecords = allRecords.filter((r) => r.className === clsName);
+          const avg = clsRecords.length > 0
+            ? clsRecords.reduce((acc, r) => acc + r.score, 0) / clsRecords.length
+            : 0;
+          const pct = Math.min(100, Math.round((avg / 10) * 100));
+          const seriesClass = idx === 1 ? `series-2` : idx === 2 ? `series-3` : ``;
+          return `
+            <div class="bar-row">
+              <strong style="font-family: var(--font-label);">${clsName}</strong>
+              <div class="bar-track" aria-label="Điểm trung bình lớp ${clsName}">
+                <div class="bar-fill ${seriesClass}" style="width: ${pct}%;"></div>
+              </div>
+              <span class="num-col" style="font-size: 0.8125rem;">
+                ${clsRecords.length > 0 ? `${avg.toFixed(1)}đ (${clsRecords.length})` : `Chưa có`}
+              </span>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // Table
+      const tableContainer = document.getElementById(`adm-table-container`);
+      if (!tableContainer) return;
+
+      if (allRecords.length === 0) {
+        tableContainer.innerHTML = `
+          <div class="notice notice-info" style="margin-bottom: 0;">
+            <i data-lucide="info" class="notice-icon-info" aria-hidden="true" width="18" height="18"></i>
+            <span>Chưa có bài làm nào được nộp. Khi học sinh lớp 12C3, 12C4, 12C5 hoàn thành bài trắc nghiệm, danh sách họ tên, lớp, ngày làm bài và điểm số sẽ tự động hiển thị tại đây.</span>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      if (filtered.length === 0) {
+        tableContainer.innerHTML = `
+          <div class="notice notice-warning" style="margin-bottom: 0;">
+            <i data-lucide="search" class="notice-icon-warning" aria-hidden="true" width="18" height="18"></i>
+            <span>Không tìm thấy kết quả phù hợp với điều kiện lọc hiện tại.</span>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      tableContainer.innerHTML = `
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Họ và tên</th>
+                <th>Lớp</th>
+                <th>Bài học</th>
+                <th>Ngày làm bài</th>
+                <th class="num-col">Đúng</th>
+                <th class="num-col">Điểm</th>
+                <th>Xếp loại</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map((r, i) => {
+                const cls = getClassification(r.score);
+                return `
+                  <tr>
+                    <td class="num-col" style="text-align: left;">${i + 1}</td>
+                    <td><strong>${escapeHtml(r.studentName)}</strong></td>
+                    <td><span class="tag tag-neutral">${escapeHtml(r.className)}</span></td>
+                    <td>${escapeHtml(r.lessonCode)} · ${escapeHtml(r.lessonTitle)}</td>
+                    <td>${escapeHtml(r.dateDisplay)}</td>
+                    <td class="num-col">${r.correctCount}/${r.totalCount}</td>
+                    <td class="num-col"><strong>${r.score.toFixed(1)}</strong></td>
+                    <td><span class="${cls.tagClass}">${cls.label}</span></td>
+                    <td>
+                      <div class="flex-row" style="flex-wrap: nowrap;">
+                        <button type="button" class="btn btn-ghost btn-compact" onclick="openResultView('${escapeHtml(r.id)}')">Xem bài</button>
+                        <button type="button" class="btn btn-danger-ghost btn-compact" onclick="handleDeleteRecord('${escapeHtml(r.id)}', this)">Xóa</button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join(``)}
+            </tbody>
+          </table>
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    function showAdminNotice(msg, isError) {
+      const box = document.getElementById(`admin-notice`);
+      const text = document.getElementById(`admin-notice-text`);
+      if (!box || !text) return;
+      box.className = isError ? `notice notice-error` : `notice notice-positive`;
+      text.textContent = msg;
+      box.classList.remove(`is-hidden`);
+    }
+
+    function saveStudentPasswordSetting() {
+      const inp = document.getElementById(`adm-stu-pwd-input`);
+      if (!inp) return;
+      const newPwd = inp.value.trim();
+      if (newPwd.length < 3) {
+        showAdminNotice(`Mật khẩu học sinh cần tối thiểu 3 ký tự.`, true);
+        return;
+      }
+      appState.settings.studentPassword = newPwd;
+      savePersistedState();
+      showAdminNotice(`Đã cập nhật mật khẩu đăng nhập học sinh thành "${newPwd}".`, false);
+    }
+
+    function handleDeleteRecord(recordId, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Xác nhận xóa`;
+        return;
+      }
+      appState.records = appState.records.filter((r) => r.id !== recordId);
+      savePersistedState();
+      renderAdminDashboard();
+      showAdminNotice(`Đã xóa bản ghi kết quả khỏi danh sách.`, false);
+    }
+
+    function handleClearAllRecords(btn) {
+      if (!btn) return;
+      if (appState.records.length === 0) {
+        showAdminNotice(`Danh sách kết quả hiện đang trống.`, true);
+        return;
+      }
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nhấp lại để xóa hết`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Xóa tất cả`;
+      appState.records = [];
+      savePersistedState();
+      renderAdminDashboard();
+      showAdminNotice(`Đã xóa toàn bộ dữ liệu kết quả thi.`, false);
+    }
+
+    function csvEscape(val) {
+      const s = val === null || val === undefined ? `` : String(val);
+      return `"${s.replace(/"/g, `""`)}"`;
+    }
+
+    function triggerCsvDownload(csvText, filename) {
+      const contentWithBom = `\uFEFF${csvText}`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: contentWithBom,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename
+        });
+      } else {
+        const blob = new Blob([contentWithBom], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function exportDetailedExcel() {
+      const records = getFilteredAdminRecords();
+      if (records.length === 0) {
+        showAdminNotice(`Không có dữ liệu học sinh để xuất tệp Excel.`, true);
+        return;
+      }
+
+      const headers = [
+        `STT`,
+        `Họ và tên`,
+        `Lớp`,
+        `Mã bài`,
+        `Tên bài học`,
+        `Ngày làm bài`,
+        `Thời gian (giây)`,
+        `Số câu đúng`,
+        `Điểm số`,
+        `Nhận biết (/5)`,
+        `Thông hiểu (/3)`,
+        `Vận dụng (/2)`,
+        `Xếp loại`
+      ];
+
+      const rows = records.map((r, idx) => {
+        const cls = getClassification(r.score);
+        return [
+          idx + 1,
+          r.studentName,
+          r.className,
+          r.lessonCode,
+          r.lessonTitle,
+          r.dateDisplay,
+          r.durationSec,
+          `${r.correctCount}/${r.totalCount}`,
+          r.score.toFixed(1),
+          `${r.breakdown.nbCorrect}/${r.breakdown.nbTotal}`,
+          `${r.breakdown.thCorrect}/${r.breakdown.thTotal}`,
+          `${r.breakdown.vdCorrect}/${r.breakdown.vdTotal}`,
+          cls.label
+        ].map(csvEscape).join(`,`);
+      });
+
+      const csvContent = [headers.map(csvEscape).join(`,`), ...rows].join(`\r\n`);
+      const today = new Date().toISOString().slice(0, 10);
+      const filename = `Ket_qua_Tin_hoc_12_${today}.csv`;
+      triggerCsvDownload(csvContent, filename);
+      showAdminNotice(`Đã xuất thành công tệp ${filename} (${records.length} lượt làm bài) — Mở bằng Microsoft Excel để xem bảng điểm.`, false);
+    }
+
+    function exportSummaryExcel() {
+      const records = getFilteredAdminRecords();
+      if (records.length === 0) {
+        showAdminNotice(`Không có dữ liệu học sinh để xuất bảng tổng hợp.`, true);
+        return;
+      }
+
+      const map = new Map();
+      records.forEach((r) => {
+        const key = `${r.studentName.trim().toLowerCase()}__${r.className}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            name: r.studentName.trim(),
+            className: r.className,
+            latestDate: r.dateDisplay,
+            bestByLesson: {}
+          });
+        }
+        const entry = map.get(key);
+        const prev = entry.bestByLesson[r.lessonId];
+        if (prev === undefined || r.score > prev) {
+          entry.bestByLesson[r.lessonId] = r.score;
+        }
+      });
+
+      const headers = [
+        `STT`,
+        `Họ và tên`,
+        `Lớp`,
+        `Bài 8`,
+        `Bài 9`,
+        `Bài 10`,
+        `Bài 11`,
+        `Bài 12`,
+        `Bài 13`,
+        `Bài 14`,
+        `Số bài đã làm`,
+        `Điểm trung bình`,
+        `Ngày làm gần nhất`
+      ];
+
+      const students = Array.from(map.values()).sort((a, b) =>
+        a.className.localeCompare(b.className) || a.name.localeCompare(b.name, `vi`)
+      );
+
+      const rows = students.map((stu, idx) => {
+        const scores = LESSONS.map((l) => stu.bestByLesson[l.id]);
+        const doneScores = scores.filter((s) => s !== undefined);
+        const avg = doneScores.length > 0
+          ? (doneScores.reduce((acc, v) => acc + v, 0) / doneScores.length).toFixed(1)
+          : `--`;
+
+        return [
+          idx + 1,
+          stu.name,
+          stu.className,
+          ...scores.map((s) => (s !== undefined ? s.toFixed(1) : ``)),
+          `${doneScores.length}/7`,
+          avg,
+          stu.latestDate
+        ].map(csvEscape).join(`,`);
+      });
+
+      const csvContent = [headers.map(csvEscape).join(`,`), ...rows].join(`\r\n`);
+      const today = new Date().toISOString().slice(0, 10);
+      const filename = `Bang_tong_hop_Tin12_${today}.csv`;
+      triggerCsvDownload(csvContent, filename);
+      showAdminNotice(`Đã xuất bảng tổng hợp ${filename} (${students.length} học sinh).`, false);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      const saved = await loadPersistedState();
+      if (saved && typeof saved === `object`) {
+        if (Array.isArray(saved.records)) appState.records = saved.records;
+        if (saved.currentUser) appState.currentUser = saved.currentUser;
+        if (saved.inProgressQuiz) appState.inProgressQuiz = saved.inProgressQuiz;
+        if (saved.settings && typeof saved.settings === `object`) {
+          if (saved.settings.studentPassword) appState.settings.studentPassword = saved.settings.studentPassword;
+          if (saved.settings.teacherPassword) appState.settings.teacherPassword = saved.settings.teacherPassword;
+        }
+      }
+
+      renderLoginOverview();
+
+      if (appState.currentUser) {
+        if (appState.currentUser.role === `teacher`) {
+          renderAdminDashboard();
+          showView(`admin`);
+        } else if (appState.inProgressQuiz) {
+          renderQuizWorkspace();
+          startQuizTimer();
+          showView(`quiz`);
+        } else {
+          renderHub();
+          showView(`hub`);
+        }
+      } else {
+        showView(`login`);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
